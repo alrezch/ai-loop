@@ -1,0 +1,95 @@
+{
+  "model": "claude-sonnet-5-6",
+  "table": [
+    {
+      "way": "no rules",
+      "every rule met": 3,
+      "of": 30,
+      "broken rules": 42,
+      "better than draft": 0,
+      "worse": 0
+    },
+    {
+      "way": "no rules, then check",
+      "every rule met": 2,
+      "of": 30,
+      "broken rules": 45,
+      "better than draft": 1,
+      "worse": 4
+    },
+    {
+      "way": "rules at the check",
+      "every rule met": 25,
+      "of": 30,
+      "broken rules": 5,
+      "better than draft": 27,
+      "worse": 1
+    },
+    {
+      "way": "rules from the start",
+      "every rule met": 30,
+      "of": 30,
+      "broken rules": 0,
+      "better than draft": 27,
+      "worse": 0
+    }
+  ],
+  "byRule": [
+    {
+      "rule": 2,
+      "no rules": 0,
+      "no rules, then check": 0,
+      "rules at the check": 0,
+      "rules from the start": 0
+    },
+    {
+      "rule": 3,
+      "no rules": 0,
+      "no rules, then check": 0,
+      "rules at the check": 0,
+      "rules from the start": 0
+    },
+    {
+      "rule": 4,
+      "no rules": 12,
+      "no rules, then check": 11,
+      "rules at the check": 0,
+      "rules from the start": 0
+    },
+    {
+      "rule": 5,
+      "no rules": 23,
+      "no rules, then check": 25,
+      "rules at the check": 0,
+      "rules from the start": 0
+    },
+    {
+      "rule": 6,
+      "no rules": 0,
+      "no rules, then check": 0,
+      "rules at the check": 0,
+      "rules from the start": 0
+    },
+    {
+      "rule": 9,
+      "no rules": 6,
+      "no rules, then check": 8,
+      "rules at the check": 1,
+      "rules from the start": 0
+    },
+    {
+      "rule": 11,
+      "no rules": 1,
+      "no rules, then check": 1,
+      "rules at the check": 4,
+      "rules from the start": 0
+    }
+  ],
+  "failed": [],
+  "spent": {
+    "calls": 120,
+    "input": 454188,
+    "output": 862941,
+    "dollars": 9.537785999999999
+  }
+}

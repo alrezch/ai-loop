@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldcast Instruments: the weather station that stores first</title>
+<style>
+:root{
+  --fog:#eef0e8;
+  --paper:#fbfcf7;
+  --pine:#12302a;
+  --ink:#172621;
+  --moss:#46564f;
+  --flare:#a23c0c;
+  --apricot:#ffb27a;
+  --rule:#b9c3b8;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--fog);color:var(--ink);font:1.0625rem/1.6 var(--sans);overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;text-wrap:balance}
+p{max-width:30em}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--flare);outline-offset:4px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:20px;padding-right:20px}
+
+header{border-bottom:1px solid var(--rule)}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:60px;min-width:44px;text-decoration:none;font:700 1.15rem var(--serif)}
+.brand svg{flex:none}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-top:28px;padding-bottom:48px}
+h1{font-size:clamp(2rem,1.15rem + 3.9vw,4rem);letter-spacing:-.015em}
+.intro{margin:18px 0 22px;font-size:1.125rem;color:var(--moss)}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;min-width:200px;padding:12px 28px;background:var(--flare);color:#fff;font-weight:700;text-decoration:none;border-radius:3px}
+.button:hover{background:#80300a}
+
+.log{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:18px;align-self:center;min-width:0}
+.log-head{font:700 .875rem var(--mono);margin-bottom:12px}
+.log svg{display:block;width:100%;height:clamp(170px,28vw,270px)}
+.phases{display:grid;grid-template-columns:2fr 2fr 2fr;font:.875rem/1.35 var(--mono);text-align:center;margin-top:8px;color:var(--moss)}
+.phases span{padding:4px 2px}
+.phases .down{color:var(--flare);font-weight:700}
+.log figcaption{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px;font-size:.875rem;color:var(--moss);max-width:34em}
+
+.points{background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.points ul{list-style:none;display:grid;grid-template-columns:minmax(0,1fr)}
+.points li{padding:28px 0;border-top:1px solid var(--rule)}
+.points li:first-child{border-top:0}
+.points h3{font-size:1.6rem;margin-bottom:6px}
+.points h3::before{content:"";display:block;width:34px;height:4px;background:var(--flare);margin-bottom:14px}
+
+.section{padding-top:64px;padding-bottom:64px}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+h2{font-size:clamp(1.9rem,1.3rem + 2.4vw,3rem)}
+.split p{font-size:1.2rem}
+.dark{background:var(--pine);color:var(--fog)}
+
+table{width:100%;border-collapse:collapse;margin-top:28px;background:var(--paper)}
+th,td{text-align:left;padding:18px;border-bottom:1px solid var(--rule)}
+thead th{background:var(--pine);color:var(--fog);font:700 .875rem var(--mono)}
+tbody th{font:700 1.2rem var(--serif)}
+td{font-family:var(--mono)}
+.price{text-align:right;font-weight:700}
+
+.contact{margin-top:32px}
+.mail{display:inline-block;min-height:44px;min-width:44px;padding:10px 0;color:var(--flare);font-weight:700;max-width:100%;overflow-wrap:anywhere}
+footer{background:var(--pine);color:var(--fog);padding:28px 0;font-size:.9375rem}
+
+@media (max-width:599px){
+  table,tbody,tr,tbody th,td{display:block;width:100%}
+  table{background:transparent}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--pine);margin-bottom:16px;padding:8px 16px}
+  tbody th{padding:10px 0}
+  td{display:flex;justify-content:space-between;gap:12px;padding:10px 0}
+  td::before{content:attr(data-label);font-family:var(--sans);font-weight:400;color:var(--moss)}
+  tbody tr>:last-child{border-bottom:0}
+}
+@media (min-width:760px){
+  .wrap{padding-left:40px;padding-right:40px}
+  .points ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .points li{border-top:0;border-left:1px solid var(--rule);padding:36px 28px}
+  .points li:first-child{border-left:0;padding-left:0}
+  .split{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:48px}
+  .section{padding-top:96px;padding-bottom:96px}
+}
+@media (min-width:920px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding-top:72px;padding-bottom:80px;align-items:center}
+}
+
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+}
+@media print{.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 6V27M5 27h14" stroke="#12302a" stroke-width="2.5" fill="none"/><path d="M3 6h18" stroke="#a23c0c" stroke-width="2.5"/><circle cx="3" cy="6" r="3" fill="#a23c0c"/><circle cx="21" cy="6" r="3" fill="#a23c0c"/></svg>
+      Fieldcast Instruments
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>A weather station that still reports when the internet does not</h1>
+      <p class="intro">Fieldcast keeps thirty days of readings inside the mast. When the connection returns, nothing is missing.</p>
+      <a class="button" id="main-button" href="#models">Order the kit <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <figure class="log">
+      <p class="log-head">Store first, send second</p>
+      <svg viewBox="0 0 600 240" preserveAspectRatio="none" role="img" aria-label="A line of weather readings continues unbroken while the connection is down">
+        <rect x="200" y="0" width="200" height="240" fill="#f7e3d3"/>
+        <path d="M0 60H600M0 120H600M0 180H600" stroke="#d5dbd2" fill="none" vector-effect="non-scaling-stroke"/>
+        <path d="M0 170L30 158L65 164L100 130L135 138L170 105L200 112" stroke="#12302a" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/>
+        <path d="M200 112L230 82L260 92L295 54L330 70L365 48L400 80" stroke="#a23c0c" stroke-width="3" stroke-dasharray="7 5" fill="none" vector-effect="non-scaling-stroke"/>
+        <path d="M400 80L435 100L470 91L505 135L540 126L570 148L600 140" stroke="#12302a" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="phases">
+        <span>Sent</span>
+        <span class="down">Line down: stored</span>
+        <span>Sent again</span>
+      </div>
+      <figcaption>An illustration: the connection drops, the mast keeps recording, and the report arrives late.</figcaption>
+    </figure>
+  </div>
+
+  <div class="points">
+    <ul class="wrap">
+      <li><h3>Thirty days inside</h3><p>Readings are stored in the mast first.</p></li>
+      <li><h3>Seven sensors</h3><p>Wind, rain, light, heat and more.</p></li>
+      <li><h3>One screwdriver</h3><p>Assembly takes about forty minutes.</p></li>
+    </ul>
+  </div>
+
+  <section class="dark">
+    <div class="wrap section split reveal">
+      <h2>Why it was built</h2>
+      <p>Most stations send a reading and forget it. If the line is down, that hour is gone. We store first and send second, so a bad connection only means a late report.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap section split reveal">
+      <h2>What is in the box</h2>
+      <p>The mast, seven sensors, a solar panel, a battery for nine dark days and a printed guide. You need a screwdriver, a ladder and a friend to hold it.</p>
+    </div>
+  </section>
+
+  <section id="models">
+    <div class="wrap section reveal" style="padding-top:24px">
+      <h2>Choose your station</h2>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader" scope="col">Model</th><th role="columnheader" scope="col">Sensors</th><th role="columnheader" scope="col">Battery</th><th role="columnheader" scope="col" class="price">Price</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">Fieldcast Garden</th><td role="cell" data-label="Sensors">5</td><td role="cell" data-label="Battery">4 days</td><td role="cell" data-label="Price" class="price">$240.00</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Fieldcast Standard</th><td role="cell" data-label="Sensors">7</td><td role="cell" data-label="Battery">9 days</td><td role="cell" data-label="Price" class="price">$390.00</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Fieldcast Professional</th><td role="cell" data-label="Sensors">11</td><td role="cell" data-label="Battery">21 days</td><td role="cell" data-label="Price" class="price">$760.00</td></tr>
+        </tbody>
+      </table>
+      <div class="contact">
+        <p>To order, email us with the name of your model.</p>
+        <a class="mail" href="mailto:customer-support@fieldcastinstruments.example?subject=Order%20the%20kit">customer-support@<wbr>fieldcastinstruments.example</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><p>Fieldcast Instruments</p></div>
+</footer>
+
+<script>
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var items = document.querySelectorAll(".reveal");
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("seen");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.documentElement.classList.add("js");
+  items.forEach(function (item) { observer.observe(item); });
+})();
+</script>
+</body>
+</html>

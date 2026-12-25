@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northline Sleeper | Fall asleep in the city, wake up beside the mountains</title>
+<meta name="description" content="One train, every night of the week. Beds, breakfast and a window seat for the last two hours.">
+<style>
+:root{
+  --night:#121a35;
+  --night-2:#1d2a4f;
+  --lamp:#ffbd59;
+  --snow:#f5f1ea;
+  --mist:#bcc5dc;
+  --dawn:#f7e4d6;
+  --pine:#1e4a43;
+  --rust:#a4462d;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--sans);font-size:1.0625rem;line-height:1.65;background:var(--snow);color:var(--night)}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(2rem,4.5vw,3.1rem);letter-spacing:-.015em}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--lamp);outline-offset:4px}
+
+/* Night */
+.hero{
+  position:relative;overflow:hidden;color:var(--snow);
+  background:linear-gradient(180deg,var(--night) 0%,var(--night) 45%,#34406c 82%,#7b6482 100%);
+}
+.stars{
+  position:absolute;inset:0 0 35% 0;pointer-events:none;opacity:.65;
+  background-image:
+    radial-gradient(1.2px 1.2px at 20px 30px,#fff 50%,transparent 100%),
+    radial-gradient(1px 1px at 130px 90px,#fff 50%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 70px 170px,#ffe5bd 50%,transparent 100%),
+    radial-gradient(1px 1px at 190px 140px,#fff 50%,transparent 100%);
+  background-size:230px 210px,190px 170px,310px 260px,270px 230px;
+}
+header{position:relative;padding-top:1.5rem}
+.brand{display:flex;align-items:center;gap:.65rem;font-family:var(--serif);font-size:1.3rem}
+.brand svg{width:30px;height:30px;flex:none}
+.intro{position:relative;padding-block:clamp(3rem,7vw,5.5rem) 2rem}
+h1{font-size:clamp(2.5rem,7vw,5.4rem);letter-spacing:-.025em;max-width:13.5em}
+.intro p{max-width:33rem;margin-top:1.5rem;font-size:clamp(1.08rem,1.8vw,1.25rem);color:#dce1ef}
+.button{
+  display:inline-block;margin-top:2rem;padding:.95rem 2.2rem;
+  background:var(--lamp);color:var(--night);font-weight:700;text-decoration:none;
+  border-radius:999px;transition:background .2s,transform .2s;
+}
+.button:hover{background:#ffd08a;transform:translateY(-2px)}
+/* The height follows the width so the peaks are never cut off */
+.scene{display:block;width:100%;height:max(130px,27vw);position:relative}
+
+/* On board */
+.points{background:var(--night);color:var(--snow);padding-block:clamp(3rem,7vw,5rem)}
+.points ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.points li{border-top:1px solid #47547d;padding-top:1.4rem}
+.points svg{width:38px;height:38px;fill:none;stroke:var(--lamp);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.9rem}
+.points h3{font-size:1.55rem;margin-bottom:.35rem}
+.points p{color:var(--mist)}
+
+/* How the night works */
+.night{background:var(--night-2);color:var(--snow);padding-block:clamp(4rem,9vw,7rem)}
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(1.5rem,6vw,5rem);align-items:start}
+.night .split p{font-size:1.2rem;color:#dce1ef}
+.timeline{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:3.5rem}
+.timeline li{position:relative;border-top:2px solid #66739e;padding:1.4rem 1rem 0 0}
+.timeline li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--night-2);border:3px solid var(--lamp)}
+.timeline strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.6vw,2rem);color:var(--lamp);line-height:1.2}
+
+/* Morning */
+.fares{background:linear-gradient(180deg,var(--dawn),var(--snow));padding-block:clamp(4rem,9vw,7rem)}
+table{width:100%;border-collapse:collapse;margin-top:2.5rem;text-align:left;font-variant-numeric:tabular-nums}
+caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+th,td{padding:1.25rem .75rem;border-bottom:1px solid #c9b5ac}
+thead th{font-size:.9rem;font-weight:600;color:#5b556b;border-bottom:2px solid var(--night);padding-block:.6rem}
+tbody th{font-family:var(--serif);font-weight:500;font-size:1.45rem}
+td:last-child,thead th:last-child{text-align:right}
+td:last-child{font-family:var(--serif);font-size:1.6rem;color:var(--rust)}
+.changes{padding-block:clamp(4rem,9vw,7rem)}
+.changes h2{color:var(--pine)}
+.changes p{font-size:1.2rem}
+footer{background:var(--pine);color:var(--snow);padding-block:3.5rem}
+footer .brand{margin-bottom:1.25rem}
+footer a{font-size:clamp(1rem,2.6vw,1.4rem);overflow-wrap:anywhere;text-underline-offset:5px;text-decoration-color:var(--lamp)}
+
+/* Fade in: the content fades, the section backgrounds stay put */
+.js .fade{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.js .fade.visible{opacity:1;transform:none}
+
+@media (max-width:760px){
+  .points ul,.split{grid-template-columns:1fr}
+  .points ul{gap:2rem}
+  .timeline{grid-template-columns:1fr;margin-top:2.5rem}
+  .timeline li{border-top:0;border-left:2px solid #66739e;padding:0 0 1.75rem 1.5rem}
+  .timeline li:last-child{border-left-color:transparent;padding-bottom:0}
+  .timeline li::before{top:6px;left:-8px}
+}
+@media (max-width:560px){
+  table,tbody,tr,tbody th,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;background:#fffaf5;border-radius:14px;padding:1.25rem;margin-bottom:1rem}
+  th,td{border:0;padding:0}
+  tbody th{grid-column:1/-1;margin-bottom:.8rem}
+  td::before{content:attr(data-label);display:block;font-family:var(--sans);font-size:.85rem;color:#5b556b}
+  td:last-child{grid-column:1/-1;text-align:left;border-top:1px solid #dccac0;margin-top:.9rem;padding-top:.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .fade{opacity:1;transform:none;transition:none}
+  .button{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="stars" aria-hidden="true"></div>
+  <header class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ffbd59"/><path d="M3 25 13 11l5 7 3-4 8 11a16 16 0 0 1-26 0Z" fill="#121a35"/></svg>
+      Northline Sleeper
+    </div>
+  </header>
+
+  <div class="intro wrap">
+    <h1>Fall asleep in the city and wake up beside the mountains</h1>
+    <p>One train, every night of the week. Beds, breakfast and a window seat for the last two hours, when the view begins.</p>
+    <a class="button" id="main-button" href="#fares">Find a bed</a>
+  </div>
+
+  <!-- City on the left, mountains on the right, the night train between -->
+  <svg class="scene" viewBox="0 90 800 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M310 270 455 145l50 45 95-80 80 90 40-30 80 70v60H310Z" fill="#59557f"/>
+    <path d="m600 110-35 30 18-4 13 11 12-12 24 9ZM455 145l-25 22 17-4 10 8 9-7 14 4Z" fill="#f3d9d2"/>
+    <path d="M330 280 500 200l70 40 90-65 140 100v25H330Z" fill="#2d3560"/>
+    <path fill="#20294d" d="M0 280V190h35v-30h40v55h20v-85h12v-18h5v18h18v85h22v-45h45v35h15v-60h38v90h30v-40h42v55h30v30H0Z"/>
+    <path stroke="#ffbd59" stroke-width="5" stroke-dasharray="4 9" fill="none" d="M8 204h24M43 175h27M100 147h26M103 166h22M157 186h34M213 171h27M218 195h24M281 222h28"/>
+    <path fill="#121a35" d="M0 268q200-15 400 0t400-3v35H0Z"/>
+    <g>
+      <path d="M205 244h340q42 3 62 30H205Z" fill="#f5f1ea"/>
+      <path d="M205 265h393l8 8H205Z" fill="#a4462d"/>
+      <path stroke="#ffbd59" stroke-width="10" stroke-dasharray="17 9" d="M217 255h312"/>
+      <path d="M545 249q22 3 35 12h-35Z" fill="#ffbd59"/>
+      <path stroke="#121a35" stroke-width="3" d="M311 244v30M424 244v30M535 244v30"/>
+      <path stroke="#8d96b8" stroke-width="7" stroke-linecap="round" d="M225 275h.1M243 275h.1M291 275h.1M331 275h.1M404 275h.1M444 275h.1M515 275h.1M555 275h.1M575 275h.1"/>
+    </g>
+    <path stroke="#8d96b8" stroke-width="2" d="M0 279h800"/>
+    <path fill="#121a35" d="M0 280h800v20H0Z"/>
+  </svg>
+</div>
+
+<main>
+  <section class="points" aria-label="On board">
+    <ul class="wrap fade">
+      <li>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 29V4h18v25M3 29h26"/><circle cx="20" cy="17" r="1.5"/></svg>
+        <h3>Private cabins</h3>
+        <p>A door that locks and a bed that is made.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14h18v6a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8ZM23 16h2a4 4 0 0 1 0 8h-3M10 9q-2-2 0-5M17 9q-2-2 0-5"/></svg>
+        <h3>Breakfast included</h3>
+        <p>Served from six, before the first stop.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="22" r="6"/><circle cx="25" cy="22" r="6"/><path d="m7 22 6-11h9l-7 11H7m8 0-4-14H8m12 0h3l2 14"/></svg>
+        <h3>Bikes welcome</h3>
+        <p>Eight spaces on every train.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="night" aria-labelledby="night-title">
+    <div class="wrap fade">
+      <div class="split">
+        <h2 id="night-title">How the night works</h2>
+        <p>Board from nine in the evening. We leave at ten, the lights go down at eleven, and your steward knocks half an hour before your stop with coffee.</p>
+      </div>
+      <ol class="timeline">
+        <li><strong>9 pm</strong>Boarding opens</li>
+        <li><strong>10 pm</strong>We leave</li>
+        <li><strong>11 pm</strong>Lights down</li>
+        <li><strong>30 min before</strong>Your stop: a knock and coffee</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="fares" id="fares" aria-labelledby="fares-title">
+    <div class="wrap fade">
+      <h2 id="fares-title">Choose your bed</h2>
+      <table role="table">
+        <caption>Cabins, beds, showers and starting fares</caption>
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader" scope="col">Cabin</th><th role="columnheader" scope="col">Beds</th><th role="columnheader" scope="col">Shower</th><th role="columnheader" scope="col">From</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">Shared couchette</th><td role="cell" data-label="Beds">4</td><td role="cell" data-label="Shower">No</td><td role="cell" data-label="From">$49.00</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Classic private</th><td role="cell" data-label="Beds">2</td><td role="cell" data-label="Shower">Shared</td><td role="cell" data-label="From">$129.00</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Panorama suite</th><td role="cell" data-label="Beds">2</td><td role="cell" data-label="Shower">Private</td><td role="cell" data-label="From">$219.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="changes" aria-labelledby="changes-title">
+    <div class="wrap split fade">
+      <h2 id="changes-title">If something changes</h2>
+      <p>You can move your trip to another night for free until noon on the day you travel. After noon we keep the first night and refund the rest.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">Northline Sleeper</div>
+    <a href="mailto:reservations.and.changes@northlinesleeper.example">reservations.and.changes@<wbr>northlinesleeper.example</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var blocks = document.querySelectorAll(".fade");
+  document.documentElement.classList.add("js");
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  blocks.forEach(function (block) { observer.observe(block); });
+})();
+</script>
+</body>
+</html>

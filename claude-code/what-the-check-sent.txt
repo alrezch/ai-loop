@@ -1,0 +1,6 @@
+Stop hook feedback:
+[node 'stop-hook.mjs']: The check found this:
+- "Saturday dates" is 25 pixels tall on a 375 pixel screen. It must be at least 44.
+- "Saturday dates" is 25 pixels tall on a 1440 pixel screen. It must be at least 44.
+- "saturday-classes@morrowlanebakehouse.example" is 39 pixels tall on a 1440 pixel screen. It must be at least 44.
+Fix only this.

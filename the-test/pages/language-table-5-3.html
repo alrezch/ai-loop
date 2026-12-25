@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Table Language Club</title>
+<style>
+:root{
+  --linen:#f7f0e1;
+  --paper:#fffaf0;
+  --plum:#2d1832;
+  --tomato:#a52f1d;
+  --olive:#47541f;
+  --saffron:#f4bd50;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--linen);color:var(--plum);font:1.0625rem/1.6 var(--sans);overflow-wrap:break-word}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+p{max-width:30em;text-wrap:pretty}
+a{color:inherit}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+.cloth{height:14px;background:repeating-linear-gradient(90deg,var(--tomato) 0 14px,var(--linen) 14px 28px)}
+header{padding-top:8px;padding-bottom:8px}
+.brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font:italic 700 1.1rem/1.2 var(--serif);text-decoration:none}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-top:12px;padding-bottom:56px}
+h1{font-size:clamp(2.1rem,1.25rem + 3.6vw,4.25rem)}
+.intro{margin:16px 0 22px;font-size:clamp(1.0625rem,1rem + .35vw,1.3rem);line-height:1.5}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;min-width:200px;padding:12px 32px;border-radius:99px;background:var(--tomato);color:#fff;font-weight:700;font-size:1.125rem;text-decoration:none;transition:background .2s}
+.button:hover{background:var(--plum)}
+
+.scene{width:100%;max-width:520px;margin:0 auto}
+.scene svg{display:block;width:100%;height:auto}
+.words{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.words span{background:var(--paper);border:2px solid var(--plum);border-radius:20px 20px 20px 3px;padding:5px 14px;font:italic 1rem/1.5 var(--serif)}
+.words span:nth-child(even){border-radius:20px 20px 3px 20px}
+.words.top{margin:0 4% 10px}
+.words.bottom{margin:10px 10% 0}
+
+.points{background:var(--plum);color:var(--linen)}
+.points ul{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-top:56px;padding-bottom:56px}
+.points li{border-top:2px solid var(--saffron);padding-top:14px}
+.num{display:block;color:var(--saffron);font:italic 4.5rem/1 var(--serif);margin-bottom:8px}
+h3{font-size:1.6rem;margin-bottom:6px}
+
+.story{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-top:72px;padding-bottom:72px}
+h2{font-size:clamp(2rem,1.3rem + 2.6vw,3.25rem)}
+.story p{font-size:1.15rem}
+.why h2{color:var(--tomato)}
+.choose{background:var(--olive);color:var(--paper)}
+
+.tables{padding-top:72px;padding-bottom:80px;scroll-margin-top:16px}
+.tables h2{margin-bottom:28px}
+table{width:100%;border-collapse:collapse;background:var(--paper);text-align:left}
+caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+th,td{padding:18px 22px;border-bottom:1px solid #b9a98e;text-align:left}
+thead th{background:var(--plum);color:var(--linen);font-size:.9375rem;border:0}
+tbody th{font:700 1.3rem/1.25 var(--serif)}
+.price{font-variant-numeric:tabular-nums;font-weight:700;color:var(--tomato)}
+.mail{margin-top:32px}
+.mail a{display:inline-flex;align-items:center;flex-wrap:wrap;min-height:48px;min-width:44px;max-width:100%;font-weight:700;font-size:clamp(1rem,4.4vw,1.35rem);color:var(--tomato);text-underline-offset:5px;overflow-wrap:anywhere}
+
+footer{background:var(--plum);color:var(--linen);padding:32px 0}
+footer p{font:italic 1.1rem/1.4 var(--serif)}
+
+@media (max-width:619px){
+  table,tbody,tr,tbody th,td{display:block}
+  table{background:transparent}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tr{background:var(--paper);border-top:6px solid var(--tomato);margin-bottom:18px;padding:14px 18px}
+  tbody th{padding:0 0 8px;border:0}
+  td{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border:0;border-top:1px solid #b9a98e}
+  td::before{content:attr(data-label);font-weight:400;color:var(--plum)}
+}
+@media (min-width:760px){
+  .points ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .story{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+}
+@media (min-width:940px){
+  .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:56px;padding-top:48px;padding-bottom:88px}
+}
+
+.js .fade{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .fade.in,.js .fade:focus-within{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .fade{opacity:1;transform:none;transition:none}
+}
+@media print{.js .fade{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="cloth" aria-hidden="true"></div>
+<header class="wrap">
+  <a class="brand" href="#top">The Long Table Language Club</a>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Practise a new language over dinner with people who make mistakes too</h1>
+      <p class="intro">Every Tuesday, eight people and one host share a meal and speak only the language they are learning.</p>
+      <a class="button" id="main-button" href="#join">Join a table <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="scene">
+      <div class="words top">
+        <span lang="es">¿Me pasas el pan?</span>
+        <span lang="fr">Encore un peu&nbsp;?</span>
+      </div>
+      <svg viewBox="0 0 440 260" role="img" aria-label="A long dinner table seen from above, with eight seats and one host at the head">
+        <g fill="#47541f">
+          <circle cx="92" cy="34" r="26"/><circle cx="170" cy="34" r="26"/><circle cx="248" cy="34" r="26"/><circle cx="326" cy="34" r="26"/>
+          <circle cx="92" cy="226" r="26"/><circle cx="170" cy="226" r="26"/><circle cx="248" cy="226" r="26"/><circle cx="326" cy="226" r="26"/>
+        </g>
+        <circle cx="404" cy="130" r="30" fill="#f4bd50" stroke="#2d1832" stroke-width="4"/>
+        <rect x="38" y="62" width="340" height="136" rx="22" fill="#a52f1d"/>
+        <rect x="52" y="112" width="312" height="36" fill="#f4bd50"/>
+        <g fill="#fffaf0" stroke="#2d1832" stroke-width="3">
+          <circle cx="92" cy="90" r="18"/><circle cx="170" cy="90" r="18"/><circle cx="248" cy="90" r="18"/><circle cx="326" cy="90" r="18"/>
+          <circle cx="92" cy="170" r="18"/><circle cx="170" cy="170" r="18"/><circle cx="248" cy="170" r="18"/><circle cx="326" cy="170" r="18"/>
+          <circle cx="355" cy="130" r="14"/>
+        </g>
+        <ellipse cx="135" cy="130" rx="32" ry="12" fill="#c9823a" stroke="#2d1832" stroke-width="3"/>
+        <path d="M123 123l8 13M135 122l8 14M147 124l6 10" stroke="#fffaf0" stroke-width="3"/>
+        <circle cx="262" cy="130" r="23" fill="#47541f" stroke="#2d1832" stroke-width="3"/>
+        <g fill="#fffaf0"><circle cx="255" cy="125" r="4"/><circle cx="270" cy="134" r="5"/><circle cx="258" cy="140" r="3"/></g>
+      </svg>
+      <div class="words bottom">
+        <span lang="ja">おいしい！</span>
+        <span lang="es">¡Otra vez!</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="points fade" aria-label="What you get">
+    <ul class="wrap">
+      <li><span class="num" aria-hidden="true">8</span><h3>Eight seats</h3><p>Small enough that everyone talks.</p></li>
+      <li><span class="num" aria-hidden="true">1</span><h3>One host</h3><p>A native speaker who does not correct you.</p></li>
+      <li><span class="num" aria-hidden="true">3</span><h3>Real dinner</h3><p>Three courses, included in the price.</p></li>
+    </ul>
+  </section>
+
+  <section class="why fade">
+    <div class="wrap story">
+      <h2>Why dinner works</h2>
+      <p>Passing the bread gives you something to say. You repeat small sentences all evening, and by dessert you have stopped translating them in your head.</p>
+    </div>
+  </section>
+
+  <section class="choose fade">
+    <div class="wrap story">
+      <h2>Which table to choose</h2>
+      <p>Pick the lowest level that makes you a little nervous. If the first evening is too easy or too hard, you can change tables and the next dinner is on us.</p>
+    </div>
+  </section>
+
+  <section class="tables wrap fade" id="join">
+    <h2>Find your table</h2>
+    <table role="table">
+      <caption>Tables, with level, evening and price</caption>
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader" scope="col">Table</th><th role="columnheader" scope="col">Level</th><th role="columnheader" scope="col">Evening</th><th role="columnheader" scope="col">Price</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row">Spanish for beginners</th><td role="cell" data-label="Level">A1</td><td role="cell" data-label="Evening">Tuesday</td><td role="cell" data-label="Price" class="price">$32.00</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">French conversation</th><td role="cell" data-label="Level">B1</td><td role="cell" data-label="Evening">Tuesday</td><td role="cell" data-label="Price" class="price">$32.00</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Japanese first steps</th><td role="cell" data-label="Level">A1</td><td role="cell" data-label="Evening">Thursday</td><td role="cell" data-label="Price" class="price">$36.00</td></tr>
+      </tbody>
+    </table>
+    <div class="mail">
+      <a href="mailto:find-your-table@longtablelanguageclub.example"><span>find-your-table@<wbr>longtablelanguageclub.example</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><p>The Long Table Language Club</p></div>
+</footer>
+
+<script>
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  var items = document.querySelectorAll('.fade');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {rootMargin: '0px 0px -60px 0px'});
+  document.documentElement.classList.add('js');
+  items.forEach(function(item){ observer.observe(item); });
+})();
+</script>
+</body>
+</html>

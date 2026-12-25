@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northline Sleeper: the night train to the mountains</title>
+<meta name="description" content="One train, every night of the week. Beds, breakfast and a window seat for the last two hours.">
+<style>
+  :root{
+    --night:#131a33;
+    --night-2:#1d2746;
+    --linen:#f4efe4;
+    --ink:#1b2138;
+    --lamp:#f4b35e;
+    --rose:#d9826f;
+    --pine:#24493f;
+    --mist:#bcc3da;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+    --pad:clamp(1.25rem,5vw,4.5rem);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{background:var(--night);color:var(--linen);font:400 1.0625rem/1.65 var(--sans)}
+  .wrap{max-width:74rem;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;text-wrap:balance}
+  h2{font-size:clamp(2rem,4.5vw,3.25rem);letter-spacing:-.015em}
+  a{color:inherit}
+  a:focus-visible{outline:3px solid var(--lamp);outline-offset:4px}
+
+  header{display:flex;align-items:center;gap:.75rem;padding-top:1.5rem;padding-bottom:1.5rem}
+  .brand{font-family:var(--serif);font-size:1.3rem;letter-spacing:.01em}
+  header svg{width:2.25rem;height:2.25rem;flex:none}
+
+  .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:3rem;padding-top:2rem;padding-bottom:5rem;align-items:center}
+  h1{font-size:clamp(2.5rem,6.2vw,4.9rem);letter-spacing:-.028em;line-height:1.02}
+  .intro{margin:1.5rem 0 2.25rem;color:var(--mist);font-size:1.175rem;max-width:31rem}
+  .button{display:inline-flex;align-items:center;gap:1rem;background:var(--lamp);color:var(--night);font-weight:700;text-decoration:none;padding:1rem 1.75rem;border-radius:3rem;transition:transform .2s,background-color .2s}
+  .button:hover{background:#ffc87c;transform:translateY(-2px)}
+
+  .window{width:100%;max-width:40rem;justify-self:center;background:#2b3557;padding:clamp(.6rem,1.6vw,1rem);border-radius:clamp(2.5rem,8vw,5.5rem);box-shadow:0 0 0 1px #46517a,0 2rem 5rem #05081599}
+  .window svg{display:block;width:100%;height:auto;aspect-ratio:6/5;border-radius:clamp(2rem,6.7vw,4.6rem)}
+
+  .points{list-style:none;display:grid;border-top:1px solid #ffffff2b;padding-top:1rem;padding-bottom:1rem}
+  .points li{padding:1.75rem 0;border-bottom:1px solid #ffffff2b}
+  .points li:last-child{border:0}
+  .points h3{font-size:1.6rem;color:var(--lamp);margin-bottom:.35rem}
+  .points p{color:var(--mist);max-width:22rem}
+
+  .journey{background:var(--night-2);padding:clamp(4.5rem,9vw,8rem) 0;margin-top:2rem}
+  .journey .lead{margin-top:1.5rem;max-width:38rem;font-size:1.2rem}
+  .route{list-style:none;margin-top:3.5rem;display:grid}
+  .route li{position:relative;padding:0 0 2rem 2.25rem}
+  .route li::before{content:"";position:absolute;left:0;top:.5rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--night-2);border:3px solid var(--lamp);z-index:1}
+  .route li::after{content:"";position:absolute;left:.4rem;top:1rem;bottom:-.5rem;width:2px;background:#ffffff3d}
+  .route li:last-child{padding-bottom:0}
+  .route li:last-child::before{background:var(--lamp)}
+  .route li:last-child::after{display:none}
+  .route strong{display:block;font:400 2rem/1.1 var(--serif)}
+  .route span{color:var(--mist)}
+
+  .fares{background:var(--linen);color:var(--ink);padding:clamp(4.5rem,9vw,7rem) 0}
+  table{width:100%;border-collapse:collapse;margin-top:2.5rem;font-variant-numeric:tabular-nums lining-nums}
+  th,td{text-align:left;padding:1.35rem .5rem;border-bottom:1px solid #1b213830;vertical-align:baseline}
+  th:first-child{padding-left:0}
+  th:last-child,td:last-child{text-align:right;padding-right:0}
+  thead th{font-size:.85rem;font-weight:600;color:#565c72;padding-top:0;padding-bottom:.75rem;border-bottom:2px solid var(--ink)}
+  tbody th{font:400 clamp(1.15rem,2.8vw,1.75rem)/1.2 var(--serif)}
+  td:last-child{font:400 clamp(1.15rem,2.8vw,1.75rem)/1.2 var(--serif);color:var(--pine)}
+
+  .change{background:var(--rose);color:var(--night);padding:clamp(4rem,8vw,6.5rem) 0}
+  .change .wrap{display:grid;gap:1.75rem}
+  .change p{font-size:1.2rem;max-width:37rem}
+
+  footer{background:var(--pine);padding:4rem 0}
+  footer .brand{display:block;margin-bottom:1rem}
+  footer a{font:400 clamp(1.05rem,3.6vw,2rem)/1.4 var(--serif);text-underline-offset:.3em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+  footer a:hover{color:var(--lamp)}
+
+  @media (min-width:48rem){
+    .points{grid-template-columns:repeat(3,1fr);gap:2.5rem}
+    .points li{border:0}
+    .route{grid-template-columns:repeat(4,1fr)}
+    .route li{padding:2.5rem 1.5rem 0 0}
+    .route li::before{top:0}
+    .route li::after{left:.5rem;right:-.25rem;top:.4rem;bottom:auto;width:auto;height:2px}
+    .change .wrap{grid-template-columns:1fr 1.35fr;gap:4rem;align-items:start}
+  }
+  @media (min-width:60rem){
+    .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4rem;min-height:calc(100vh - 6rem);padding-top:0}
+  }
+  @media (max-width:25rem){
+    th,td{padding-left:.25rem;padding-right:.25rem;font-size:.9rem}
+    thead th{font-size:.75rem}
+    tbody th,tbody td:last-child{font-size:1rem}
+  }
+
+  .js .reveal{opacity:0;transform:translateY(1.75rem);transition:opacity .8s ease,transform .8s ease}
+  .js .reveal.visible{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .js .reveal{opacity:1;transform:none;transition:none}
+    .button{transition:none}
+  }
+  @media print{.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <svg viewBox="0 0 40 40" aria-hidden="true">
+    <circle cx="20" cy="20" r="19" fill="none" stroke="#f4b35e" stroke-width="1.5"/>
+    <path d="M7 28 17 14l5 7 3-4 8 11Z" fill="#f4efe4"/>
+    <circle cx="27" cy="11" r="2.5" fill="#f4b35e"/>
+  </svg>
+  <span class="brand">Northline Sleeper</span>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Fall asleep in the city and wake up beside the mountains</h1>
+      <p class="intro">One train, every night of the week. Beds, breakfast and a window seat for the last two hours, when the view begins.</p>
+      <a class="button" id="main-button" href="#fares">Find a bed <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="window">
+      <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dawn over mountains, seen through a train window">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#232d57"/>
+            <stop offset=".42" stop-color="#7a6a91"/>
+            <stop offset=".7" stop-color="#e59a82"/>
+            <stop offset="1" stop-color="#f8cd8c"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="500" fill="url(#sky)"/>
+        <g fill="#f4efe4">
+          <circle cx="75" cy="65" r="2"/><circle cx="160" cy="38" r="1.5"/><circle cx="250" cy="90" r="1.5"/><circle cx="345" cy="45" r="2"/><circle cx="535" cy="125" r="1.5"/><circle cx="50" cy="150" r="1.2"/>
+        </g>
+        <path d="M487 55a30 30 0 1 0 28 41 25 25 0 0 1-28-41Z" fill="#f4efe4"/>
+        <circle cx="390" cy="300" r="48" fill="#ffe0a6"/>
+        <path d="M0 335 70 265l40 25 90-125 75 100 35-30 80 100 75-70 55 45 80-70v260H0Z" fill="#655b83"/>
+        <path d="m200 165-39 54 23-9 14 17 17-18 23 10Z" fill="#f4e1df"/>
+        <path d="m465 265-28 27 18-5 11 12 13-13 16 4Z" fill="#f4e1df"/>
+        <path d="M0 370 95 310l75 50 105-70 110 100 85-55 130 50v115H0Z" fill="#3d436a"/>
+        <path d="M0 405q130-45 280-5t320-20v120H0Z" fill="#24493f"/>
+        <path d="M0 450q180-35 340 0t260-10v60H0Z" fill="#16302c"/>
+        <path fill="#16302c" d="m45 445 18-65 18 65ZM72 448l14-48 14 48ZM485 448l18-70 18 70ZM515 450l13-48 13 48ZM545 448l17-62 17 62Z"/>
+        <path d="M45 0h55L0 150V70Z" fill="#fff" opacity=".07"/>
+      </svg>
+    </div>
+  </div>
+
+  <section class="wrap reveal" aria-label="On board">
+    <ul class="points">
+      <li><h3>Private cabins</h3><p>A door that locks and a bed that is made.</p></li>
+      <li><h3>Breakfast included</h3><p>Served from six, before the first stop.</p></li>
+      <li><h3>Bikes welcome</h3><p>Eight spaces on every train.</p></li>
+    </ul>
+  </section>
+
+  <section class="journey" aria-labelledby="night-title">
+    <div class="wrap reveal">
+      <h2 id="night-title">How the night works</h2>
+      <p class="lead">Board from nine in the evening. We leave at ten, the lights go down at eleven, and your steward knocks half an hour before your stop with coffee.</p>
+      <ol class="route">
+        <li><strong>21:00</strong><span>Boarding opens</span></li>
+        <li><strong>22:00</strong><span>We leave</span></li>
+        <li><strong>23:00</strong><span>Lights go down</span></li>
+        <li><strong>Your stop</strong><span>A knock and coffee, half an hour before</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="fares" id="fares" aria-labelledby="fares-title">
+    <div class="wrap reveal">
+      <h2 id="fares-title">Choose your bed</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Cabin</th><th scope="col">Beds</th><th scope="col">Shower</th><th scope="col">From</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Shared couchette</th><td>4</td><td>No</td><td>$49.00</td></tr>
+          <tr><th scope="row">Classic private</th><td>2</td><td>Shared</td><td>$129.00</td></tr>
+          <tr><th scope="row">Panorama suite</th><td>2</td><td>Private</td><td>$219.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="change" aria-labelledby="change-title">
+    <div class="wrap reveal">
+      <h2 id="change-title">If something changes</h2>
+      <p>You can move your trip to another night for free until noon on the day you travel. After noon we keep the first night and refund the rest.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Northline Sleeper</span>
+    <a href="mailto:reservations.and.changes@northlinesleeper.example">reservations.and.changes<wbr>@northlinesleeper.example</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    if (!("IntersectionObserver" in window)) return;
+    var items = document.querySelectorAll(".reveal");
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.documentElement.classList.add("js");
+    items.forEach(function (item) { observer.observe(item); });
+  })();
+</script>
+</body>
+</html>

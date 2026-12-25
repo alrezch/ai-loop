@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morrow Lane Bakehouse | Saturday sourdough class</title>
+<style>
+:root{
+  --flour:#f5efe3;
+  --crumb:#ebe0ca;
+  --ink:#231d17;
+  --soft:#54483b;
+  --crust:#8c3b14;
+  --crust-dark:#6d2c0d;
+  --pine:#1e3833;
+  --wheat:#efc064;
+  --white:#fffaf0;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--flour);color:var(--ink);font:1.0625rem/1.6 var(--sans);overflow-wrap:break-word}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2rem,1.3rem + 2.8vw,3.25rem);letter-spacing:-.015em}
+h3{font-size:1.5rem}
+p{max-width:29em}
+a{color:inherit}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding-top:14px;padding-bottom:14px}
+.brand{font:italic 1.25rem/1.2 var(--serif)}
+.when{font-size:.875rem;color:var(--soft);letter-spacing:.04em}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-top:20px;padding-bottom:56px}
+h1{font-size:clamp(2.35rem,1.3rem + 4.4vw,4.6rem);letter-spacing:-.025em;line-height:1.04}
+h1 em{color:var(--crust)}
+.intro{margin:18px 0 22px;color:var(--soft);font-size:1.0625rem}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:56px;min-width:44px;padding:12px 28px;background:var(--crust);color:var(--white);border-radius:999px;font-weight:700;text-decoration:none;transition:background-color .2s}
+.button:hover{background:var(--crust-dark)}
+.button:focus-visible{outline-color:var(--ink)}
+.art{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}
+
+.points{background:var(--pine);color:var(--white)}
+.points ul{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);padding-top:20px;padding-bottom:20px}
+.points li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;padding:24px 0;border-top:1px solid #5c736c}
+.points li:first-child{border-top:0}
+.num{font:italic 4.5rem/.9 var(--serif);color:var(--wheat)}
+.points h3{margin-bottom:6px}
+
+.do{padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.big{font:1.3125rem/1.55 var(--serif)}
+.morning{margin-top:48px}
+.hours{display:flex;justify-content:space-between;font:italic 1.5rem var(--serif);color:var(--crust);margin-bottom:8px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.steps li{background:var(--crumb);padding:18px 16px;font:1.375rem var(--serif);border-bottom:6px solid #d7a453}
+.steps li:nth-child(2){border-color:#c47f35}
+.steps li:nth-child(3){border-color:#a95a22}
+.steps li:nth-child(4){border-color:var(--crust)}
+
+.teach{background:var(--crumb);padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(56px,8vw,104px)}
+
+.dates{padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(56px,8vw,96px);scroll-margin-top:0}
+table{width:100%;border-collapse:collapse;margin-top:32px;font-variant-numeric:tabular-nums}
+caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+th,td{text-align:left;padding:22px 12px 22px 0;border-bottom:1px solid #b9a98c}
+th{font-size:.875rem;color:var(--soft);font-weight:700;padding-top:0;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+td:first-child{font:1.375rem var(--serif)}
+.status{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.9375rem;font-weight:700;border:2px solid var(--pine);color:var(--pine)}
+.few{background:var(--wheat);border-color:var(--wheat);color:var(--ink)}
+.wait{border-style:dashed;border-color:var(--crust);color:var(--crust)}
+.contact{margin-top:32px}
+.email{display:inline-flex;flex-wrap:wrap;align-content:center;min-height:48px;min-width:44px;max-width:100%;color:var(--crust);font:1.25rem/1.4 var(--serif);text-underline-offset:5px;overflow-wrap:anywhere}
+
+footer{background:var(--ink);color:var(--flour);padding:36px 0}
+footer p{font:italic 1.25rem var(--serif)}
+
+@media (max-width:599px){
+  table,tbody,tr,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tr{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 8px;padding:20px 0;border-bottom:1px solid #b9a98c}
+  table{border-top:2px solid var(--ink)}
+  td{padding:0;border:0}
+  td:first-child{grid-column:1/-1}
+  td:not(:first-child)::before{content:attr(data-label);display:block;font-size:.875rem;color:var(--soft);margin-bottom:2px}
+}
+@media (max-width:359px){
+  tr{grid-template-columns:repeat(2,auto)}
+}
+@media (min-width:600px){
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:860px){
+  header{padding-top:24px}
+  .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:48px;padding-top:40px;padding-bottom:88px}
+  .intro{font-size:1.1875rem;margin:26px 0 32px}
+  .points ul{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:32px;padding-bottom:32px}
+  .points li{border-top:0;border-left:1px solid #5c736c;padding:16px 28px}
+  .points li:first-child{border-left:0;padding-left:0}
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:64px;align-items:start}
+}
+
+.js .fade{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.js .fade.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .fade{opacity:1;transform:none;transition:none}
+}
+@media print{.js .fade{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand">Morrow Lane Bakehouse</div>
+  <div class="when">Saturdays, 09:00 to 13:00</div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Learn to bake sourdough in one <em>slow Saturday</em> morning</h1>
+      <p class="intro">A small class for six people. You mix, fold, shape and bake your own loaf, and you take a living starter home.</p>
+      <a class="button" id="main-button" href="#dates">Book a Saturday <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <svg class="art" viewBox="0 0 400 400" role="img" aria-label="A round sourdough loaf inside a clock face, with the hours from nine to one marked">
+      <circle cx="200" cy="200" r="180" fill="none" stroke="#8c7a62" stroke-width="14" stroke-dasharray="3 91.25" stroke-dashoffset="1.5"/>
+      <path d="M20 200A180 180 0 0 1 290 44.1" fill="none" stroke="#8c3b14" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="20" cy="200" r="11" fill="#1e3833"/>
+      <circle cx="290" cy="44.1" r="11" fill="#1e3833"/>
+      <circle cx="200" cy="200" r="144" fill="#ebe0ca"/>
+      <circle cx="200" cy="200" r="126" fill="#8c3b14"/>
+      <circle cx="194" cy="193" r="112" fill="#ac5a22"/>
+      <circle cx="188" cy="185" r="88" fill="#c0732e"/>
+      <path d="M112 262C128 175 195 112 292 119C270 193 204 260 112 262Z" fill="#f1d7a2"/>
+      <path d="M112 262C161 222 220 182 292 119C270 193 204 260 112 262Z" fill="#d99f52"/>
+      <path d="M112 262C128 175 195 112 292 119" fill="none" stroke="#6d2c0d" stroke-width="9" stroke-linecap="round"/>
+      <g fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round">
+        <path d="M108 169q4-20 18-33M128 182q3-21 20-37M149 108q14-10 29-13"/>
+        <path d="M252 268q17-11 27-27M236 253q15-9 24-22M217 294q18-4 31-13"/>
+      </g>
+      <g fill="#fffaf0">
+        <circle cx="145" cy="140" r="3"/><circle cx="98" cy="207" r="4"/><circle cx="217" cy="97" r="3"/><circle cx="288" cy="203" r="4"/><circle cx="181" cy="297" r="3"/><circle cx="126" cy="111" r="2"/>
+      </g>
+    </svg>
+  </div>
+
+  <section class="points fade" aria-label="The class at a glance">
+    <ul class="wrap">
+      <li>
+        <span class="num" aria-hidden="true">6</span>
+        <div><h3>Six people</h3><p>Everyone gets their own bench and oven shelf.</p></div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">4</span>
+        <div><h3>Four hours</h3><p>From nine until one, with breakfast.</p></div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">1</span>
+        <div><h3>One starter</h3><p>Yours to keep, with a feeding card.</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap do fade">
+    <div class="split">
+      <h2>What you will do</h2>
+      <p class="big">We start with flour and water and end with a warm loaf. In between you learn how dough should feel at each step, because time and touch matter more than a recipe.</p>
+    </div>
+    <div class="morning">
+      <div class="hours"><span>09:00</span><span>13:00</span></div>
+      <ol class="steps">
+        <li>Mix</li>
+        <li>Fold</li>
+        <li>Shape</li>
+        <li>Bake</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="teach fade">
+    <div class="wrap split">
+      <h2>Who teaches</h2>
+      <p class="big">Classes are led by our two morning bakers. They have made the same mistakes you are about to make, and they will show you how to rescue almost all of them.</p>
+    </div>
+  </section>
+
+  <section class="wrap dates fade" id="dates">
+    <h2>Choose your Saturday</h2>
+    <table role="table">
+      <caption>Saturday class dates, start times, places and prices</caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">Date</th>
+          <th role="columnheader" scope="col">Start</th>
+          <th role="columnheader" scope="col">Places</th>
+          <th role="columnheader" scope="col">Price</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <td role="cell">Saturday 9 January</td>
+          <td role="cell" data-label="Start">09:00</td>
+          <td role="cell" data-label="Places"><span class="status">6 left</span></td>
+          <td role="cell" data-label="Price">$85.00</td>
+        </tr>
+        <tr role="row">
+          <td role="cell">Saturday 23 January</td>
+          <td role="cell" data-label="Start">09:00</td>
+          <td role="cell" data-label="Places"><span class="status few">2 left</span></td>
+          <td role="cell" data-label="Price">$85.00</td>
+        </tr>
+        <tr role="row">
+          <td role="cell">Saturday 6 February</td>
+          <td role="cell" data-label="Start">09:00</td>
+          <td role="cell" data-label="Places"><span class="status wait">Waiting list</span></td>
+          <td role="cell" data-label="Price">$85.00</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="contact">To book a place or join the waiting list, email us with your date.</p>
+    <a class="email" href="mailto:saturday-classes@morrowlanebakehouse.example?subject=Saturday%20sourdough%20class">saturday-classes@<wbr>morrowlanebakehouse.example</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><p>Morrow Lane Bakehouse</p></div>
+</footer>
+
+<script>
+(function(){
+  if(!("IntersectionObserver" in window)) return;
+  var items = document.querySelectorAll(".fade");
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add("seen");
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.08});
+  document.documentElement.classList.add("js");
+  items.forEach(function(item){observer.observe(item);});
+})();
+</script>
+</body>
+</html>

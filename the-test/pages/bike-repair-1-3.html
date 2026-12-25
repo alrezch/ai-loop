@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Gear Workshop | Bicycle repair by tomorrow evening</title>
+<meta name="description" content="Bring your bicycle before ten in the morning. We call you before we replace anything.">
+<style>
+:root{
+  --paper:#f3efe4;
+  --card:#fffdf6;
+  --ink:#152e29;
+  --soft:#40544e;
+  --rust:#a93a0b;
+  --sun:#f5c451;
+  --line:#c9c2ae;
+  --display:"Avenir Next Condensed","Roboto Condensed","Bahnschrift","Helvetica Neue","Arial Narrow",sans-serif;
+  --body:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.55 var(--body);overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--display);font-stretch:condensed;line-height:1.05;margin:0}
+h2{font-size:clamp(2rem,1.4rem + 2.4vw,3.25rem);letter-spacing:-.01em}
+h3{font-size:1.5rem}
+p{margin:0;max-width:56ch}
+a{color:inherit}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.wrap{width:100%;max-width:72rem;margin:0 auto;padding-left:clamp(1.25rem,5vw,3rem);padding-right:clamp(1.25rem,5vw,3rem)}
+
+header{border-bottom:2px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:.7rem;min-height:64px;font:800 1.2rem/1.1 var(--display);font-stretch:condensed}
+.brand svg{flex:none;width:36px;height:36px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:3rem;padding-top:1.75rem;padding-bottom:3.5rem}
+h1{font-size:clamp(2.2rem,1.25rem + 5vw,4.75rem);font-weight:800;letter-spacing:-.02em;line-height:1.02}
+h1 span{color:var(--rust)}
+.intro{margin:1.1rem 0 1.4rem;color:var(--soft);font-size:1.125rem;max-width:46ch}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:1.5rem;min-height:56px;min-width:44px;padding:.75rem 1.6rem;background:var(--rust);color:#fff;border-radius:4px;font-weight:700;font-size:1.125rem;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.button:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+
+/* The workshop claim ticket */
+.ticket{background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--ink);align-self:center;margin-right:8px}
+.ticket-top{display:flex;justify-content:center;padding:1rem;background:var(--sun);border-radius:12px 12px 0 0;border-bottom:2px dashed var(--ink)}
+.hole{width:22px;height:22px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.ticket ul{list-style:none;margin:0;padding:0 1.4rem}
+.ticket li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:1rem;padding:1.4rem 0}
+.ticket li+li{border-top:1px solid var(--line)}
+.ticket li::before{content:"\2713";width:28px;height:28px;border:2px solid var(--ink);border-radius:4px;color:var(--rust);font-weight:800;font-size:1.25rem;line-height:23px;text-align:center}
+.ticket p{color:var(--soft);margin-top:.25rem}
+
+.band{padding:clamp(3.5rem,8vw,6rem) 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+.split p{font-size:1.2rem}
+.how{border-top:2px solid var(--ink)}
+.not{background:var(--ink);color:var(--card)}
+.not h2{color:var(--sun)}
+
+table{width:100%;border-collapse:collapse;margin-top:2rem;text-align:left}
+th,td{padding:1.15rem .75rem;text-align:left;vertical-align:baseline}
+thead th{font-size:.875rem;color:var(--soft);border-bottom:2px solid var(--ink)}
+tbody tr{border-bottom:1px solid var(--line)}
+tbody th{font:700 1.4rem/1.2 var(--display);font-stretch:condensed}
+th:last-child,td:last-child{text-align:right}
+td:last-child{font-weight:800;font-size:1.3rem;font-variant-numeric:tabular-nums}
+
+.book{background:var(--sun)}
+.email{display:inline-flex;align-items:center;flex-wrap:wrap;min-height:48px;min-width:44px;max-width:100%;margin-top:1rem;font-weight:700;font-size:clamp(1rem,.6rem + 1.8vw,1.6rem);text-underline-offset:.25em;overflow-wrap:anywhere}
+footer{background:var(--ink);color:var(--card);padding:1.75rem 0;font-size:.95rem}
+
+@media (min-width:900px){
+  .hero{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:4rem;padding-top:4.5rem;padding-bottom:5.5rem}
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:4rem;align-items:start}
+}
+@media (max-width:599px){
+  table,tbody,tbody tr,tbody th,tbody td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:1rem 1.1rem;margin-bottom:1rem}
+  tbody th{padding:0 0 .5rem}
+  tbody td,tbody td:last-child{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-top:1px solid var(--line);text-align:right}
+  tbody td::before{content:attr(data-label);color:var(--soft);font-size:.9375rem;font-weight:400;text-align:left}
+}
+
+.js .fade{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .fade.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .fade{opacity:1;transform:none;transition:none}
+  .button{transition:none}
+}
+@media print{.js .fade{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <circle cx="20" cy="20" r="16" fill="none" stroke="#152e29" stroke-width="5" stroke-dasharray="6.28 6.28"/>
+      <circle cx="20" cy="20" r="13" fill="#152e29"/>
+      <text x="20" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#f5c451">2</text>
+    </svg>
+    <span>Second Gear Workshop</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Your bicycle repaired by tomorrow evening <span>or the work is free</span></h1>
+      <p class="intro">Bring it before ten in the morning. We call you before we replace anything, and you see the old part when you collect it.</p>
+      <a class="button" id="main-button" href="#book">Book a repair <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-top" aria-hidden="true"><span class="hole"></span></div>
+      <ul>
+        <li><div><h3>Ready tomorrow</h3><p>Most repairs take less than a day.</p></div></li>
+        <li><div><h3>No surprises</h3><p>We call before we spend your money.</p></div></li>
+        <li><div><h3>Old parts shown</h3><p>See what was worn, and why.</p></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="band how fade" aria-labelledby="how-title">
+    <div class="wrap split">
+      <h2 id="how-title">How it works</h2>
+      <p>Drop the bicycle at the counter and tell us what you hear or feel. We check it the same morning, call you with a price, and only start when you say yes.</p>
+    </div>
+  </section>
+
+  <section class="band not fade" aria-labelledby="not-title">
+    <div class="wrap split">
+      <h2 id="not-title">What we do not repair</h2>
+      <p>We leave carbon frames and electric motors to people with the right tools. We can tell you who they are, and we will not charge you for the advice.</p>
+    </div>
+  </section>
+
+  <section class="band fade" aria-labelledby="price-title">
+    <div class="wrap">
+      <h2 id="price-title">Services and prices</h2>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Service</th>
+            <th role="columnheader" scope="col">Time</th>
+            <th role="columnheader" scope="col">Parts</th>
+            <th role="columnheader" scope="col">Price</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th role="rowheader" scope="row">Safety check</th>
+            <td role="cell" data-label="Time">1 hour</td>
+            <td role="cell" data-label="Parts">Not needed</td>
+            <td role="cell" data-label="Price">$25.00</td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row">Brakes and gears</th>
+            <td role="cell" data-label="Time">Same day</td>
+            <td role="cell" data-label="Parts">Extra</td>
+            <td role="cell" data-label="Price">$60.00</td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row">Complete overhaul</th>
+            <td role="cell" data-label="Time">Two days</td>
+            <td role="cell" data-label="Parts">Included</td>
+            <td role="cell" data-label="Price">$180.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band book fade" id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <h2 id="book-title">Book a repair</h2>
+      <p>Email us to arrange your visit.</p>
+      <a class="email" href="mailto:workshop-appointments@secondgearworkshop.example?subject=Book%20a%20repair"><span>workshop-appointments@<wbr>secondgearworkshop.example</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Second Gear Workshop</div>
+</footer>
+
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var sections = document.querySelectorAll('.fade');
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('seen');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+
+  document.documentElement.classList.add('js');
+  sections.forEach(function (section) { observer.observe(section); });
+})();
+</script>
+</body>
+</html>

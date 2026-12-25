@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldcast Instruments | A weather station that keeps reporting</title>
+<meta name="description" content="Fieldcast keeps thirty days of readings inside the mast. When the connection returns, nothing is missing.">
+<style>
+:root{
+  --night:#102a2e; --paper:#eef0e8; --card:#f9faf5; --ink:#14282b; --soft:#4b6062;
+  --flare:#ff7a3d; --lichen:#c5d86d; --rule:#c6cdc1;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:1.0625rem/1.65 var(--sans);background:var(--paper);color:var(--ink)}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(2rem,4.5vw,3.1rem);letter-spacing:-.015em}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lichen);outline-offset:4px}
+
+.top{background:var(--night);color:var(--paper)}
+header{display:flex;align-items:center;gap:.7rem;padding-block:1.4rem;border-bottom:1px solid #ffffff22;font-family:var(--serif);font-size:1.25rem}
+header svg{flex:none}
+.hero{padding-block:clamp(3rem,8vw,6.5rem) 3rem}
+h1{font-size:clamp(2.5rem,6.6vw,5.25rem);letter-spacing:-.025em;max-width:15ch}
+.intro{max-width:34rem;margin:1.6rem 0 2.2rem;font-size:1.2rem;color:#cbd8d4}
+.button{display:inline-block;background:var(--flare);color:var(--night);font-weight:700;text-decoration:none;padding:1rem 1.8rem;border-radius:3px;transition:background .2s}
+.button:hover{background:#ff9966}
+
+.log{margin-top:clamp(3rem,7vw,5rem);border:1px solid #ffffff2e;border-radius:6px;padding:clamp(1rem,3vw,2rem);background:#ffffff08}
+.log-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem}
+.status{font:.85rem var(--mono)}
+.toggle{font:600 .95rem var(--sans);background:none;color:var(--paper);border:1px solid var(--lichen);border-radius:3px;padding:.65rem 1rem;cursor:pointer}
+.toggle:hover{background:#c5d86d22}
+.row{margin-top:1.2rem}
+.row p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;font-size:.95rem;margin-bottom:.5rem}
+.row b{font:400 .85rem var(--mono);color:#cbd8d4}
+.hours{display:grid;grid-template-columns:repeat(24,1fr);gap:clamp(2px,.5vw,5px);height:3.5rem}
+.hours i{background:var(--lichen);border-radius:2px;transition:background-color .3s,border-color .3s}
+.hours i.lost{background:transparent;border:1px dashed #ffffff55}
+.hours i.held{background:repeating-linear-gradient(135deg,var(--flare) 0 3px,transparent 3px 6px);border:1px solid var(--flare)}
+.note{margin-top:1.2rem;font-size:.85rem;color:#a9bbb7}
+
+.points{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;border-bottom:1px solid var(--rule)}
+.points li{padding:2.5rem 2rem}
+.points li+li{border-left:1px solid var(--rule)}
+.points li:first-child{padding-left:0}
+.points h3{font-size:1.65rem;margin-bottom:.5rem}
+.points p{color:var(--soft)}
+
+.block{padding-block:clamp(4rem,9vw,7.5rem)}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem 5rem;align-items:start}
+.split .text{font-size:1.2rem;max-width:35rem}
+.box{background:var(--card);border-block:1px solid var(--rule)}
+.box .text{margin-top:1.5rem}
+.mast{display:block;width:100%;max-width:25rem;height:auto;justify-self:center;color:var(--night)}
+
+table{width:100%;border-collapse:collapse;margin-top:2.5rem;text-align:left}
+th,td{padding:1.15rem .8rem;border-bottom:1px solid var(--rule)}
+thead th{font-size:.9rem;color:var(--soft);font-weight:600;border-bottom:2px solid var(--ink)}
+tbody th{font:500 1.35rem var(--serif)}
+td{font-family:var(--mono);font-size:.95rem}
+th:last-child,td:last-child{text-align:right}
+
+footer{background:var(--night);color:var(--paper);padding-block:4rem}
+footer h2{margin-bottom:1rem}
+footer a{font-size:clamp(.95rem,3.6vw,1.3rem);overflow-wrap:anywhere;text-underline-offset:5px;text-decoration-color:var(--flare)}
+footer p{margin-top:2.5rem;font-size:.85rem;color:#a9bbb7}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.seen{opacity:1;transform:none}
+
+@media (max-width:760px){
+  .points,.split{grid-template-columns:1fr}
+  .points li{padding:1.8rem 0}
+  .points li+li{border-left:0;border-top:1px solid var(--rule)}
+  .hours{height:2.75rem}
+  table,tbody,tr,tbody th,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tr{background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:1rem 1.2rem;margin-bottom:1rem}
+  tbody th{padding:0 0 .7rem}
+  td{display:flex;justify-content:space-between;padding:.55rem 0;border:0;border-top:1px solid var(--rule)}
+  td::before{content:attr(data-label);font-family:var(--sans);color:var(--soft)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <header class="wrap">
+    <svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 8v21M5 29h14" stroke="#eef0e8" stroke-width="2"/><circle cx="12" cy="6" r="5" fill="#ff7a3d"/></svg>
+    Fieldcast Instruments
+  </header>
+  <main class="wrap hero">
+    <h1>A weather station that still reports when the internet does not</h1>
+    <p class="intro">Fieldcast keeps thirty days of readings inside the mast. When the connection returns, nothing is missing.</p>
+    <a class="button" id="main-button" href="mailto:customer-support@fieldcastinstruments.example?subject=Order%20the%20kit">Order the kit</a>
+
+    <div class="log" id="log" hidden>
+      <div class="log-head">
+        <p class="status" id="status" aria-live="polite"></p>
+        <button type="button" class="toggle" id="toggle"></button>
+      </div>
+      <div class="row">
+        <p><span>Send and forget</span><b id="count-a"></b></p>
+        <div class="hours" id="row-a" aria-hidden="true"></div>
+      </div>
+      <div class="row">
+        <p><span>Fieldcast: store first, send second</span><b id="count-b"></b></p>
+        <div class="hours" id="row-b" aria-hidden="true"></div>
+      </div>
+      <p class="note">An illustration of one day, one mark per hour, with the line down for seven hours.</p>
+    </div>
+  </main>
+</div>
+
+<div class="wrap reveal">
+  <ul class="points">
+    <li><h3>Thirty days inside</h3><p>Readings are stored in the mast first.</p></li>
+    <li><h3>Seven sensors</h3><p>Wind, rain, light, heat and more.</p></li>
+    <li><h3>One screwdriver</h3><p>Assembly takes about forty minutes.</p></li>
+  </ul>
+</div>
+
+<section class="block reveal">
+  <div class="wrap split">
+    <h2>Why it was built</h2>
+    <p class="text">Most stations send a reading and forget it. If the line is down, that hour is gone. We store first and send second, so a bad connection only means a late report.</p>
+  </div>
+</section>
+
+<section class="block box reveal">
+  <div class="wrap split">
+    <div>
+      <h2>What is in the box</h2>
+      <p class="text">The mast, seven sensors, a solar panel, a battery for nine dark days and a printed guide. You need a screwdriver, a ladder and a friend to hold it.</p>
+    </div>
+    <svg class="mast" viewBox="0 0 320 360" role="img" aria-label="Drawing of a weather mast with wind cups, rain gauge and solar panel">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M160 55V335M100 335h120M160 250l-55 85M160 250l55 85"/>
+        <path d="M112 55h96M160 120H75v-18M160 150h70"/>
+        <path d="M57 68h36l-6 34H63z"/>
+        <path d="M230 135h50l-18 55h-50z" fill="#c5d86d"/>
+        <path d="M238 150h38M230 170h40"/>
+        <rect x="140" y="185" width="40" height="55" rx="4" fill="#eef0e8"/>
+      </g>
+      <g fill="#ff7a3d">
+        <path d="M112 43a12 12 0 0 0 0 24zM208 43a12 12 0 0 1 0 24z"/>
+        <circle cx="160" cy="55" r="8"/><circle cx="160" cy="202" r="5"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="block reveal">
+  <div class="wrap">
+    <h2>Choose your model</h2>
+    <table>
+      <thead>
+        <tr><th scope="col">Model</th><th scope="col">Sensors</th><th scope="col">Battery</th><th scope="col">Price</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Fieldcast Garden</th><td data-label="Sensors">5</td><td data-label="Battery">4 days</td><td data-label="Price">$240.00</td></tr>
+        <tr><th scope="row">Fieldcast Standard</th><td data-label="Sensors">7</td><td data-label="Battery">9 days</td><td data-label="Price">$390.00</td></tr>
+        <tr><th scope="row">Fieldcast Professional</th><td data-label="Sensors">11</td><td data-label="Battery">21 days</td><td data-label="Price">$760.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="reveal">
+  <div class="wrap">
+    <h2>Questions before you order?</h2>
+    <a href="mailto:customer-support@fieldcastinstruments.example">customer-support@fieldcastinstruments.example</a>
+    <p>Fieldcast Instruments</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var a = $('row-a'), b = $('row-b'), down = true;
+  for (var h = 0; h < 24; h++) {
+    a.appendChild(document.createElement('i'));
+    b.appendChild(document.createElement('i'));
+  }
+  function draw(){
+    for (var h = 0; h < 24; h++) {
+      var outage = h >= 9 && h < 16;
+      a.children[h].className = outage ? 'lost' : '';
+      b.children[h].className = outage && down ? 'held' : '';
+    }
+    $('status').textContent = down ? 'Connection: down' : 'Connection: restored';
+    $('toggle').textContent = down ? 'Restore the connection' : 'Cut the connection again';
+    $('count-a').textContent = '7 hours lost';
+    $('count-b').textContent = down ? '7 hours waiting in the mast' : 'all 24 hours delivered';
+  }
+  $('toggle').addEventListener('click', function(){ down = !down; draw(); });
+  draw();
+  $('log').hidden = false;
+
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('seen');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

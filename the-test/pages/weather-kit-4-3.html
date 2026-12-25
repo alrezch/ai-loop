@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldcast Instruments: the weather station that keeps its readings</title>
+<style>
+:root{
+  --ink:#0f2b2e;
+  --ink-2:#17393d;
+  --paper:#eef0e8;
+  --white:#fbfcf8;
+  --amber:#ffb325;
+  --rust:#94380f;
+  --mist:#c5d8d3;
+  --slate:#425a5c;
+  --line:#bcc7be;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:1.0625rem/1.6 var(--sans);overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;text-wrap:balance}
+p{max-width:54ch}
+a{color:inherit}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+/* Hero */
+.top{background:var(--ink);color:var(--white)}
+header{display:flex;align-items:center;gap:12px;padding-top:18px;padding-bottom:18px}
+.mark{width:26px;height:26px;flex:none}
+.brand{font:700 .9375rem/1.3 var(--mono);letter-spacing:.04em}
+.hero{display:grid;gap:44px;padding-top:20px;padding-bottom:56px}
+.hero>*{min-width:0}
+h1{font-size:clamp(2.125rem,5.2vw,4rem);letter-spacing:-.015em;margin-bottom:18px}
+.intro{color:var(--mist);font-size:1.125rem;margin-bottom:26px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:56px;min-width:200px;padding:12px 28px;background:var(--amber);color:var(--ink);font-weight:700;text-decoration:none;border-radius:4px}
+.button:hover{background:#ffc657}
+
+.record{border:1px solid #466b6d;border-radius:6px;background:var(--ink-2);padding:clamp(16px,3vw,28px)}
+.record svg{display:block;width:100%;height:auto}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font:0.875rem/1.5 var(--mono)}
+.legend li{display:flex;align-items:center;gap:10px}
+.key{width:26px;border-top:3px solid var(--mist)}
+.key.held{border-top:3px dashed var(--amber)}
+.record figcaption{margin-top:14px;padding-top:14px;border-top:1px solid #466b6d;color:var(--mist);font-size:.9375rem}
+
+/* Three points */
+.points{display:grid;padding-top:24px;padding-bottom:24px}
+.point{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--line)}
+.point:last-child{border-bottom:0}
+.figure{font:700 2.5rem/1 var(--mono);color:var(--rust)}
+.point h2{font-size:1.375rem;margin-bottom:6px}
+
+/* Story sections */
+.story{display:grid;gap:20px;padding-top:72px;padding-bottom:72px}
+h2.big{font-size:clamp(1.875rem,4vw,3rem)}
+.why{border-top:2px solid var(--ink)}
+.why p{font:1.25rem/1.65 var(--serif)}
+.box-band{background:#d9e2d8}
+.box-band .story p{font-size:1.125rem}
+
+/* Table */
+.models{padding-top:72px;padding-bottom:72px;scroll-margin-top:0}
+.models h2{margin-bottom:28px}
+table{width:100%;border-collapse:collapse;background:var(--white)}
+th,td{text-align:left;padding:20px;border-bottom:1px solid var(--line)}
+thead th{background:var(--ink);color:var(--white);font:700 .875rem/1.4 var(--mono)}
+tbody th{font:700 1.25rem/1.3 var(--serif)}
+td{font-family:var(--mono)}
+td.price{font-weight:700;color:var(--rust);white-space:nowrap}
+
+footer{background:var(--ink);color:var(--white);padding:56px 0}
+footer p{color:var(--mist);margin-bottom:8px}
+.email{display:inline-block;min-height:44px;min-width:44px;padding:9px 0;font:700 clamp(.9375rem,3.8vw,1.25rem)/1.6 var(--mono);color:var(--amber);text-underline-offset:5px}
+.sign{margin-top:32px;font-size:.875rem}
+
+@media (max-width:599px){
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table,tbody,tr,th,td{display:block}
+  table{background:transparent}
+  tr{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--ink);margin-bottom:16px;padding:8px 18px}
+  th,td{padding:12px 0}
+  td{display:flex;justify-content:space-between;gap:12px}
+  td::before{content:attr(data-label);font-family:var(--sans);font-weight:400;color:var(--slate)}
+  tr td:last-child{border-bottom:0}
+}
+@media (min-width:760px){
+  .points{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding-top:40px;padding-bottom:40px}
+  .point{display:block;border-bottom:0;padding:16px 0}
+  .figure{display:block;margin-bottom:18px;font-size:3.5rem}
+  .story{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding-top:104px;padding-bottom:104px}
+}
+@media (min-width:920px){
+  .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:56px;padding-top:56px;padding-bottom:96px}
+}
+
+/* Fade in: applies only when the script runs */
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+}
+@media print{.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <header class="wrap">
+    <svg class="mark" viewBox="0 0 26 26" aria-hidden="true">
+      <path d="M13 7v18M7 25h12" stroke="#fbfcf8" stroke-width="2" fill="none"/>
+      <circle cx="13" cy="5" r="4" fill="#ffb325"/>
+      <path d="M3 13h10M13 17h9" stroke="#fbfcf8" stroke-width="2"/>
+    </svg>
+    <span class="brand">Fieldcast Instruments</span>
+  </header>
+
+  <div class="wrap hero">
+    <div>
+      <h1>A weather station that still reports when the internet does not</h1>
+      <p class="intro">Fieldcast keeps thirty days of readings inside the mast. When the connection returns, nothing is missing.</p>
+      <a class="button" id="main-button" href="#models">Order the kit <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <figure class="record">
+      <svg viewBox="0 0 400 190" role="img" aria-label="A continuous line of weather readings. The middle stretch, while the connection is down, is still recorded.">
+        <rect x="132" y="0" width="146" height="190" fill="#0f2b2e"/>
+        <path d="M0 47H400M0 95H400M0 143H400" stroke="#466b6d" stroke-width="1"/>
+        <path d="M4 132L24 124L44 128L64 105L84 111L104 89L132 96" fill="none" stroke="#c5d8d3" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M132 96L150 72L168 80L188 45L207 56L225 38L244 82L260 74L278 108" fill="none" stroke="#ffb325" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round"/>
+        <path d="M278 108L298 99L318 118L338 91L358 97L378 69L396 76" fill="none" stroke="#c5d8d3" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="#ffb325"><circle cx="132" cy="96" r="5"/><circle cx="278" cy="108" r="5"/></g>
+      </svg>
+      <ul class="legend">
+        <li><span class="key" aria-hidden="true"></span>Line up</li>
+        <li><span class="key held" aria-hidden="true"></span>Line down, still stored</li>
+      </ul>
+      <figcaption>Illustration: the record carries on through an outage.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<main>
+  <div class="wrap points">
+    <div class="point reveal">
+      <span class="figure" aria-hidden="true">30</span>
+      <div>
+        <h2>Thirty days inside</h2>
+        <p>Readings are stored in the mast first.</p>
+      </div>
+    </div>
+    <div class="point reveal">
+      <span class="figure" aria-hidden="true">7</span>
+      <div>
+        <h2>Seven sensors</h2>
+        <p>Wind, rain, light, heat and more.</p>
+      </div>
+    </div>
+    <div class="point reveal">
+      <span class="figure" aria-hidden="true">1</span>
+      <div>
+        <h2>One screwdriver</h2>
+        <p>Assembly takes about forty minutes.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="why reveal" aria-labelledby="why-title">
+    <div class="wrap story">
+      <h2 class="big" id="why-title">Why it was built</h2>
+      <p>Most stations send a reading and forget it. If the line is down, that hour is gone. We store first and send second, so a bad connection only means a late report.</p>
+    </div>
+  </section>
+
+  <section class="box-band reveal" aria-labelledby="box-title">
+    <div class="wrap story">
+      <h2 class="big" id="box-title">What is in the box</h2>
+      <p>The mast, seven sensors, a solar panel, a battery for nine dark days and a printed guide. You need a screwdriver, a ladder and a friend to hold it.</p>
+    </div>
+  </section>
+
+  <section class="wrap models reveal" id="models" aria-labelledby="models-title">
+    <h2 class="big" id="models-title">Choose your model</h2>
+    <table role="table" aria-labelledby="models-title">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">Model</th>
+          <th role="columnheader" scope="col">Sensors</th>
+          <th role="columnheader" scope="col">Battery</th>
+          <th role="columnheader" scope="col">Price</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th role="rowheader" scope="row">Fieldcast Garden</th>
+          <td role="cell" data-label="Sensors">5</td>
+          <td role="cell" data-label="Battery">4 days</td>
+          <td role="cell" data-label="Price" class="price">$240.00</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row">Fieldcast Standard</th>
+          <td role="cell" data-label="Sensors">7</td>
+          <td role="cell" data-label="Battery">9 days</td>
+          <td role="cell" data-label="Price" class="price">$390.00</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row">Fieldcast Professional</th>
+          <td role="cell" data-label="Sensors">11</td>
+          <td role="cell" data-label="Battery">21 days</td>
+          <td role="cell" data-label="Price" class="price">$760.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Questions or orders? Write to us.</p>
+    <a class="email" href="mailto:customer-support@fieldcastinstruments.example">customer-support@<wbr>fieldcastinstruments.example</a>
+    <p class="sign">Fieldcast Instruments</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var items = document.querySelectorAll(".reveal");
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("seen");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.documentElement.classList.add("js");
+  items.forEach(function (item) {
+    observer.observe(item);
+    item.addEventListener("focusin", function () { item.classList.add("seen"); });
+  });
+})();
+</script>
+</body>
+</html>

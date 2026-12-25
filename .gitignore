@@ -1,0 +1,4 @@
+node_modules/
+result.html
+.env
+.DS_Store

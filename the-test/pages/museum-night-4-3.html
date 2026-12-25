@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine nights | Harbour Museum of Machines</title>
+<style>
+:root{
+  --soot:#14201f;
+  --deep:#1e302e;
+  --paper:#f1e8d4;
+  --ink:#17211f;
+  --flame:#ff7447;
+  --rust:#9c2f16;
+  --brass:#e5ba62;
+  --slab:Rockwell,"Rockwell Nova","Roboto Slab","Zilla Slab","DejaVu Serif",Georgia,serif;
+  --sans:"Gill Sans","Gill Sans MT",Seravek,"Trebuchet MS",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--soot);color:var(--paper);font:1.125rem/1.55 var(--sans);overflow-wrap:break-word}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:clamp(20px,5vw,56px);padding-right:clamp(20px,5vw,56px)}
+h1,h2,h3{font-family:var(--slab);line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.5vw,3.1rem);margin-bottom:20px}
+h3{font-size:1.45rem;margin-bottom:8px}
+p{max-width:30em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:16px;padding-bottom:16px;border-bottom:2px solid var(--deep)}
+.mark{flex:none;width:28px;height:28px;border:5px double var(--brass);border-radius:50%}
+.name{font-family:var(--slab);font-size:1rem;font-weight:700;color:var(--brass);line-height:1.25}
+
+.hero{display:grid;gap:36px;padding-top:28px;padding-bottom:48px;align-items:center}
+h1{font-size:clamp(2.3rem,10.5vw,3.5rem);letter-spacing:-.015em}
+h1 em{font-style:normal;color:var(--flame)}
+.intro{margin:18px 0 24px;font-size:1.18rem}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:56px;padding:12px 28px;background:var(--flame);color:var(--ink);font:700 1.15rem/1.2 var(--slab);text-decoration:none;border-radius:4px;box-shadow:0 5px 0 var(--rust);transition:transform .12s,box-shadow .12s}
+.button:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--rust)}
+.button:active{transform:translateY(5px);box-shadow:none}
+.wheel{display:block;width:min(100%,430px);height:auto;justify-self:center}
+.spin{transform-origin:200px 200px}
+
+.points{background:var(--paper);color:var(--ink)}
+.points ul{list-style:none;display:grid;gap:30px;padding-top:44px;padding-bottom:48px}
+.points li{border-top:8px solid var(--ink);padding-top:16px;position:relative}
+.points li::before{content:"";position:absolute;top:-8px;left:0;width:56px;height:8px;background:var(--rust)}
+.points h3{color:var(--rust)}
+
+.story{display:grid;gap:56px;padding-top:64px;padding-bottom:64px}
+.story h2{color:var(--brass)}
+
+.tickets{background:var(--paper);color:var(--ink);padding:60px 0 56px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+th,td{padding:18px 12px 18px 0;border-bottom:2px solid var(--ink);text-align:left}
+thead th{font-size:1rem;border-bottom-width:6px;padding-top:0}
+tbody th{font:700 1.3rem/1.2 var(--slab)}
+th:last-child,td:last-child{text-align:right;padding-right:0}
+td:last-child{font:700 1.5rem var(--slab);color:var(--rust)}
+.mail{margin-top:36px}
+.mail a{display:inline-flex;align-items:center;min-height:48px;min-width:44px;max-width:100%;color:var(--rust);font-weight:700;text-underline-offset:5px;overflow-wrap:anywhere}
+.mail a span{min-width:0}
+
+footer{padding:28px 0 36px;color:var(--brass);font-size:1rem}
+
+@media (max-width:619px){
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table,tbody,tr,th,td{display:block}
+  tr{border-top:6px solid var(--ink);padding:14px 0;margin-bottom:22px}
+  tbody th{border:0;padding:0 0 10px}
+  td,td:last-child{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border:0;text-align:right}
+  td::before{content:attr(data-label);font:400 1.05rem var(--sans);color:var(--ink);text-align:left}
+  td:last-child{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;align-items:center}
+}
+@media (min-width:760px){
+  .points ul{grid-template-columns:repeat(3,1fr);gap:36px}
+  .story{grid-template-columns:1fr 1fr;gap:72px;padding-top:96px;padding-bottom:96px}
+}
+@media (min-width:900px){
+  .hero{grid-template-columns:1.25fr 1fr;gap:48px;padding-top:64px;padding-bottom:80px}
+  h1{font-size:clamp(3.5rem,6vw,4.9rem)}
+}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.seen,.js .reveal:focus-within{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{transform:none;transition:none}
+  .button{transition:none}
+}
+@media print{.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="mark" aria-hidden="true"></span>
+    <p class="name">Harbour Museum of Machines</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>The machines are <em>switched on</em> for one night only</h1>
+      <p class="intro">On the last Friday of the month we open late, start the engines and let you stand closer than usual.</p>
+      <a class="button" id="main-button" href="#tickets">Reserve a ticket <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <svg class="wheel" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <circle cx="200" cy="200" r="194" fill="none" stroke="#e5ba62" stroke-width="3" stroke-dasharray="3 12.24"/>
+      <g class="spin">
+        <circle cx="200" cy="200" r="158" fill="none" stroke="#ff7447" stroke-width="34"/>
+        <circle cx="200" cy="200" r="132" fill="none" stroke="#e5ba62" stroke-width="5"/>
+        <g stroke="#f1e8d4" stroke-width="18" stroke-linecap="round">
+          <path d="M200 200V76M200 200L307 138M200 200L307 262M200 200V324M200 200L93 262M200 200L93 138"/>
+        </g>
+        <circle cx="200" cy="200" r="46" fill="#e5ba62"/>
+        <circle cx="200" cy="200" r="17" fill="#14201f"/>
+        <rect x="194" y="166" width="12" height="20" fill="#14201f"/>
+        <g fill="#14201f">
+          <circle cx="200" cy="42" r="6"/><circle cx="337" cy="121" r="6"/><circle cx="337" cy="279" r="6"/>
+          <circle cx="200" cy="358" r="6"/><circle cx="63" cy="279" r="6"/><circle cx="63" cy="121" r="6"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="points">
+    <ul class="wrap">
+      <li><h3>Real engines</h3><p>Eleven machines running on the hour.</p></li>
+      <li><h3>Open workshop</h3><p>Ask the people who keep them alive.</p></li>
+      <li><h3>Free for children</h3><p>Under twelve, with an adult.</p></li>
+    </ul>
+  </div>
+
+  <div class="wrap story">
+    <section class="reveal" aria-labelledby="expect">
+      <h2 id="expect">What to expect</h2>
+      <p>It is loud, warm and smells of oil. Ear protection is at the door for everyone. The steam engine starts at eight and needs twenty minutes to find its rhythm.</p>
+    </section>
+    <section class="reveal" aria-labelledby="getting">
+      <h2 id="getting">Getting here</h2>
+      <p>The tram stops at the front gate until midnight. There is no parking on machine nights, because the yard is where the fire engine drives its circles.</p>
+    </section>
+  </div>
+
+  <section class="tickets reveal" id="tickets" aria-labelledby="tickets-title">
+    <div class="wrap">
+      <h2 id="tickets-title">Tickets</h2>
+      <table role="table" aria-labelledby="tickets-title">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader" scope="col">Ticket</th><th role="columnheader" scope="col">Entry</th><th role="columnheader" scope="col">Workshop</th><th role="columnheader" scope="col">Price</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">Early evening</th><td role="cell" data-label="Entry">18:00</td><td role="cell" data-label="Workshop">Included</td><td role="cell" data-label="Price">$18.00</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Steam engine hour</th><td role="cell" data-label="Entry">20:00</td><td role="cell" data-label="Workshop">Included</td><td role="cell" data-label="Price">$24.00</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Late entry</th><td role="cell" data-label="Entry">22:00</td><td role="cell" data-label="Workshop">Closed</td><td role="cell" data-label="Price">$12.00</td></tr>
+        </tbody>
+      </table>
+      <p class="mail"><a href="mailto:machine-nights@harbourmuseumofmachines.example?subject=Ticket%20reservation"><span>machine-nights@<wbr>harbourmuseum<wbr>ofmachines.example</span></a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Harbour Museum of Machines</div>
+</footer>
+
+<script>
+(function(){
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add("seen");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    document.documentElement.classList.add("js");
+    document.querySelectorAll(".reveal").forEach(function(el){ observer.observe(el); });
+  }
+
+  /* The flywheel turns as the visitor scrolls */
+  if (!still) {
+    var wheel = document.querySelector(".spin");
+    window.addEventListener("scroll", function(){
+      wheel.style.transform = "rotate(" + (window.pageYOffset * 0.25) + "deg)";
+    }, {passive: true});
+  }
+})();
+</script>
+</body>
+</html>

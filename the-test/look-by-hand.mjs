@@ -1,0 +1,8 @@
+// For each doubtful page: which words are hidden without JavaScript, by which style, and are they hidden for a normal visitor too?
+import fs from "node:fs"; import { chromium } from "playwright-core";
+const b = await chromium.launch({ channel: "chrome" });
+await Promise.all(process.argv.slice(3).map(async (f) => { const html = fs.readFileSync(`${process.argv[2]}/${f}.html`, "utf8"), out = {};
+  for (const js of [false, true]) { const c = await b.newContext({ viewport: { width: 375, height: 667 }, javaScriptEnabled: js }), p = await c.newPage(); await p.setContent(html); await p.waitForTimeout(300);
+    if (js) { for (let y = 0; y < 6000; y += 300) { await p.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), y); await p.waitForTimeout(50); } await p.waitForTimeout(900); }
+    out[js ? "with JS, after scrolling" : "no JS"] = await p.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), r = []; while (w.nextNode()) { const n = w.currentNode, e = n.parentElement; if (!n.data.trim() || e.closest("script,style,noscript,[hidden]")) continue; const g = document.createRange(); g.selectNodeContents(n); const q = g.getBoundingClientRect(); let why = q.width && q.height ? "" : "no box", o = 1; for (let x = e; x; x = x.parentElement) { const s = getComputedStyle(x); o *= s.opacity; if (s.display === "none") why = `display none on <${x.tagName.toLowerCase()} class="${x.className}">`; if (s.visibility === "hidden") why ||= `visibility hidden on ${x.className}`; } if (o < 0.5) why ||= `opacity ${o}`; if (why) r.push(`${n.data.trim().slice(0, 30)} [${why}]`); } return r; }); await c.close(); }
+  console.log("\n##", f, JSON.stringify(out, null, 1).slice(0, 1500)); })); await b.close();

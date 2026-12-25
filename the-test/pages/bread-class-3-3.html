@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morrow Lane Bakehouse | Saturday sourdough class</title>
+<meta name="description" content="Learn to bake sourdough in one slow Saturday morning. A small class for six people.">
+<style>
+  :root{
+    --flour:#f6efe1;
+    --paper:#fffaf0;
+    --ink:#251f1a;
+    --soft:#584c40;
+    --crust:#8c3a13;
+    --crust-dark:#6b2a0b;
+    --butter:#f1c76a;
+    --dawn:#203447;
+    --line:#cdbd9f;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+    --edge:clamp(20px,5vw,64px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{background:var(--flour);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);overflow-wrap:break-word}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;text-wrap:balance}
+  h2{font-size:clamp(2rem,4.5vw,3.25rem);letter-spacing:-.015em}
+  p{max-width:30em;text-wrap:pretty}
+  a{color:inherit}
+  a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+  .wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:var(--edge);padding-right:var(--edge)}
+
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+  .brand{font:italic 700 1.2rem/1.2 var(--serif)}
+  .brand span{display:block;font:600 .875rem/1.4 var(--sans);font-style:normal;color:var(--soft)}
+  .top-link{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;font-weight:600;text-underline-offset:6px;text-decoration-color:var(--crust);text-decoration-thickness:2px}
+
+  .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-top:20px;padding-bottom:48px}
+  h1{font-size:clamp(2.35rem,10.5vw,3.5rem);letter-spacing:-.025em}
+  h1 em{color:var(--crust);font-weight:400}
+  .intro{margin:18px 0 24px;font-size:1.0625rem;color:var(--soft)}
+  .button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:56px;padding:12px 30px;border-radius:999px;background:var(--crust);color:var(--paper);font-weight:700;font-size:1.0625rem;text-decoration:none;transition:background-color .2s}
+  .button:hover{background:var(--crust-dark)}
+  .button:focus-visible{outline-color:var(--ink)}
+  .art{width:100%;max-width:460px;justify-self:center}
+  .art svg{display:block;width:100%;height:auto}
+
+  .points{background:var(--butter)}
+  .points ul{list-style:none;display:grid;grid-template-columns:minmax(0,1fr)}
+  .points li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:18px;align-items:center;padding:28px 0;border-top:1px solid var(--ink)}
+  .points li:first-child{border-top:0}
+  .figure{font:400 5rem/1 var(--serif);text-align:center}
+  .points h3{font-size:1.6rem;margin-bottom:4px}
+
+  .story{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px)}
+  .lead{font:400 clamp(1.2rem,2.2vw,1.5rem)/1.6 var(--serif)}
+  .morning{margin-top:36px;max-width:36em}
+  .rule{height:14px;border:2px solid var(--ink);border-radius:999px;background:linear-gradient(90deg,var(--paper),var(--butter),var(--crust))}
+  .ends{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:.9375rem;line-height:1.4}
+  .ends span:last-child{text-align:right}
+  .ends b{display:block;font:700 1.5rem/1.3 var(--serif)}
+
+  .teachers{background:var(--dawn);color:var(--paper)}
+  .teachers .story{align-items:center}
+  .two{display:flex;margin-bottom:24px}
+  .two i{width:72px;height:72px;border-radius:50%;background:var(--butter)}
+  .two i+i{margin-left:-18px;background:#d9825a;border:4px solid var(--dawn);width:80px;height:80px;margin-top:-4px}
+
+  .dates{padding-top:clamp(64px,9vw,112px);padding-bottom:clamp(64px,9vw,112px);scroll-margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:32px 0;background:var(--paper);font-variant-numeric:tabular-nums}
+  th,td{text-align:left;padding:20px 22px;border-bottom:1px solid var(--line)}
+  thead th{background:var(--ink);color:var(--paper);font-size:.9375rem}
+  tbody th{font:700 1.25rem/1.3 var(--serif)}
+  .tag{display:inline-block;padding:3px 12px;border-radius:999px;border:1px solid var(--ink);font-size:.9375rem;font-weight:600}
+  .tag.few{background:var(--butter);border-color:var(--butter)}
+  .tag.wait{background:var(--ink);color:var(--paper)}
+  .email{display:inline-flex;align-items:center;min-height:44px;max-width:100%;font-weight:700;color:var(--crust);text-underline-offset:5px;overflow-wrap:anywhere}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft);font-size:.9375rem}
+
+  @media (max-width:639px){
+    table,tbody,tr,tbody th,td{display:block}
+    table{background:transparent}
+    thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    tr{background:var(--paper);border-top:5px solid var(--crust);margin-bottom:16px;padding:12px 18px}
+    tbody th{padding:6px 0 12px}
+    td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border:0;border-top:1px solid var(--line)}
+    td::before{content:attr(data-label);color:var(--soft);font-size:.9375rem}
+  }
+  @media (min-width:760px){
+    .points ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .points li{grid-template-columns:minmax(0,1fr);align-content:start;padding:48px 28px;border-top:0;border-left:1px solid var(--ink)}
+    .points li:first-child{border-left:0;padding-left:0}
+    .points li:last-child{padding-right:0}
+    .figure{text-align:left;font-size:7rem;margin-bottom:20px}
+    .story{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+  }
+  @media (min-width:900px){
+    .hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:56px;padding-top:40px;padding-bottom:80px}
+    h1{font-size:clamp(3.5rem,6vw,4.75rem)}
+    .intro{font-size:1.2rem;margin:28px 0 34px}
+  }
+
+  .js .fade{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .js .fade.seen,.js .fade:focus-within{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .js .fade{opacity:1;transform:none;transition:none}
+  }
+  @media print{.js .fade{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand">Morrow Lane <span>Bakehouse</span></div>
+  <a class="top-link" href="#dates">Dates</a>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Learn to bake sourdough in one <em>slow Saturday</em> morning</h1>
+      <p class="intro">A small class for six people. You mix, fold, shape and bake your own loaf, and you take a living starter home.</p>
+      <a class="button" id="main-button" href="#dates">Book a Saturday <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 460" focusable="false">
+        <path d="M20 460V200a180 180 0 0 1 360 0v260z" fill="#203447"/>
+        <circle cx="200" cy="170" r="76" fill="#f1c76a"/>
+        <path d="M20 350h360v110H20z" fill="#d9825a"/>
+        <ellipse cx="200" cy="375" rx="155" ry="20" fill="#6b2a0b" opacity=".35"/>
+        <path d="M55 350C55 260 120 205 200 205s145 55 145 145c0 22-18 30-45 30H100c-27 0-45-8-45-30z" fill="#8c3a13"/>
+        <path d="M105 309C145 237 243 216 303 265C244 259 172 277 105 309z" fill="#f6dca8"/>
+        <path d="M105 309C172 277 244 259 303 265C253 303 165 323 105 309z" fill="#d99a4e"/>
+        <g stroke="#f6efe1" stroke-width="4" stroke-linecap="round" fill="none">
+          <path d="M92 344q18-12 24-27M135 360q24-12 34-31M199 365q28-12 40-32M264 360q23-11 32-30"/>
+          <path d="M174 76q-18-20 0-39t0-30M224 80q-14-17 0-33t0-27" opacity=".7"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <section class="points fade" aria-label="The class at a glance">
+    <ul class="wrap">
+      <li>
+        <span class="figure" aria-hidden="true">6</span>
+        <div><h3>Six people</h3><p>Everyone gets their own bench and oven shelf.</p></div>
+      </li>
+      <li>
+        <span class="figure" aria-hidden="true">4</span>
+        <div><h3>Four hours</h3><p>From nine until one, with breakfast.</p></div>
+      </li>
+      <li>
+        <span class="figure" aria-hidden="true">1</span>
+        <div><h3>One starter</h3><p>Yours to keep, with a feeding card.</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="fade" aria-labelledby="do-title">
+    <div class="wrap story">
+      <h2 id="do-title">What you will do</h2>
+      <div>
+        <p class="lead">We start with flour and water and end with a warm loaf. In between you learn how dough should feel at each step, because time and touch matter more than a recipe.</p>
+        <div class="morning">
+          <div class="rule" aria-hidden="true"></div>
+          <div class="ends">
+            <span><b>09:00</b>Flour and water</span>
+            <span><b>13:00</b>A warm loaf</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="teachers fade" aria-labelledby="teach-title">
+    <div class="wrap story">
+      <div>
+        <div class="two" aria-hidden="true"><i></i><i></i></div>
+        <h2 id="teach-title">Who teaches</h2>
+      </div>
+      <p class="lead">Classes are led by our two morning bakers. They have made the same mistakes you are about to make, and they will show you how to rescue almost all of them.</p>
+    </div>
+  </section>
+
+  <section class="wrap dates fade" id="dates" aria-labelledby="dates-title">
+    <h2 id="dates-title">Choose your Saturday</h2>
+    <table role="table" aria-labelledby="dates-title">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">Date</th>
+          <th role="columnheader" scope="col">Start</th>
+          <th role="columnheader" scope="col">Places</th>
+          <th role="columnheader" scope="col">Price</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th role="rowheader" scope="row">Saturday 9 January</th>
+          <td role="cell" data-label="Start">09:00</td>
+          <td role="cell" data-label="Places"><span class="tag">6 left</span></td>
+          <td role="cell" data-label="Price">$85.00</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row">Saturday 23 January</th>
+          <td role="cell" data-label="Start">09:00</td>
+          <td role="cell" data-label="Places"><span class="tag few">2 left</span></td>
+          <td role="cell" data-label="Price">$85.00</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row">Saturday 6 February</th>
+          <td role="cell" data-label="Start">09:00</td>
+          <td role="cell" data-label="Places"><span class="tag wait">Waiting list</span></td>
+          <td role="cell" data-label="Price">$85.00</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>To book a place or join the waiting list, email us with the date you would like.</p>
+    <a class="email" href="mailto:saturday-classes@morrowlanebakehouse.example?subject=Saturday%20sourdough%20class"><span>saturday-classes@<wbr>morrowlanebakehouse.example</span></a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Morrow Lane Bakehouse</div>
+</footer>
+
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var items = document.querySelectorAll('.fade');
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('seen');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.documentElement.classList.add('js');
+  items.forEach(function (item) { observer.observe(item); });
+})();
+</script>
+</body>
+</html>

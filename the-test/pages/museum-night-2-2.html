@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Museum of Machines | Machine nights</title>
+<style>
+:root{
+  --night:#10232b;
+  --deep:#0a181e;
+  --paper:#eee6d3;
+  --ink:#17262b;
+  --furnace:#ff6a2b;
+  --brass:#c9a45c;
+  --teal:#2f5f63;
+  --display:"Avenir Next Condensed","Roboto Condensed","Bahnschrift","Helvetica Neue Condensed","Arial Narrow",sans-serif;
+  --body:"Iowan Old Style","Palatino Linotype",Palatino,Charter,Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:1.075rem/1.65 var(--body)}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3,.label{font-family:var(--display);font-stretch:condensed;text-transform:uppercase}
+p{max-width:55ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.hero :focus-visible,footer :focus-visible{outline-color:var(--paper)}
+
+/* Hero */
+.hero{background:var(--night);color:var(--paper);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1rem;border-bottom:1px solid #54646a}
+.label{font-weight:700;letter-spacing:.12em;font-size:.95rem}
+.lamp{display:inline-block;width:.65em;height:.65em;border-radius:50%;background:var(--furnace);box-shadow:0 0 14px 3px #ff6a2b99;margin-right:.7em}
+.switch{flex:none;min-width:44px;min-height:44px;font:700 .9rem var(--display);letter-spacing:.08em;text-transform:uppercase;background:var(--night);color:var(--brass);border:1px solid var(--brass);padding:.5rem .75rem;cursor:pointer}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2rem;align-items:center;padding-block:clamp(3rem,8vw,6.5rem)}
+h1{font-size:clamp(2.6rem,8.4vw,7rem);line-height:.95;font-weight:800;text-wrap:balance}
+h1 em{font-style:normal;color:var(--furnace)}
+.intro{font-size:clamp(1.1rem,2vw,1.35rem);max-width:33rem;margin:1.5rem 0 2rem;color:#d8d5c8}
+#main-button{display:inline-block;background:var(--furnace);color:var(--deep);font:800 1.2rem var(--display);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;padding:1rem 2rem;box-shadow:6px 6px 0 var(--brass);transition:transform .15s,box-shadow .15s}
+#main-button:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--brass)}
+.gears{display:block;width:100%;max-width:440px;justify-self:center}
+.spin{animation:turn 24s linear infinite}
+.spin.small{animation-duration:12s;animation-direction:reverse}
+@keyframes turn{to{transform:rotate(360deg)}}
+.stopped .spin{animation-play-state:paused}
+
+/* Nameplates */
+.points{background:var(--deep);color:var(--ink);padding-block:2.5rem}
+.points ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.points li{background:var(--brass);padding:1.75rem 1.5rem;outline:2px solid #57441f;outline-offset:-10px}
+h3{font-size:1.6rem;line-height:1.1;margin-bottom:.4rem}
+
+/* Story sections */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.5rem 3rem;padding-block:clamp(3.5rem,8vw,6rem);border-bottom:2px solid var(--ink)}
+h2{font-size:clamp(2.4rem,5vw,4rem);line-height:.95;font-weight:800}
+.story p{font-size:1.25rem}
+
+/* Tickets */
+.tickets{padding-block:clamp(3.5rem,8vw,6rem);scroll-margin-top:1rem}
+table{width:100%;border-collapse:separate;border-spacing:0 .75rem;margin-top:1.5rem}
+th,td{text-align:left;padding:1.25rem}
+thead th{font:700 .95rem var(--display);letter-spacing:.12em;text-transform:uppercase;padding-block:0;color:var(--teal)}
+tbody tr{background:#faf6ea}
+tbody th{font:800 1.45rem var(--display);text-transform:uppercase;border-left:8px solid var(--furnace)}
+td:last-child,thead th:last-child{text-align:right}
+td:last-child{font:800 1.8rem var(--display);border-left:2px dashed #7b837f;font-variant-numeric:tabular-nums}
+.book{margin-top:1.5rem}
+
+footer{background:var(--night);color:var(--paper);padding-block:3.5rem}
+footer a{display:inline-block;min-width:44px;min-height:44px;max-width:100%;padding-block:.6rem;margin-top:.5rem;color:var(--furnace);font-size:clamp(1rem,3.4vw,1.8rem);overflow-wrap:anywhere}
+
+.js .fade{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.js .fade.seen{opacity:1;transform:none}
+
+@media(max-width:760px){
+  .hero-grid,.story,.points ul{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{padding-block:2rem 3rem}
+  .gears{max-width:290px;margin-top:1rem}
+  table,tbody,tr,th,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{margin-bottom:1rem;border-left:8px solid var(--furnace)}
+  tbody th{border:0;padding-bottom:.5rem}
+  td{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.3rem 1.25rem}
+  td::before{content:attr(data-label);font:700 .95rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+  td:last-child{border-left:0;border-top:2px dashed #7b837f;margin-top:.6rem;padding-block:.8rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .spin{animation:none}
+  .switch{display:none}
+  .js .fade{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap top">
+    <p class="label"><span class="lamp" aria-hidden="true"></span>Harbour Museum of Machines</p>
+    <button class="switch" type="button" hidden>Stop the gears</button>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>The machines are switched on for <em>one night only</em></h1>
+      <p class="intro">On the last Friday of the month we open late, start the engines and let you stand closer than usual.</p>
+      <a id="main-button" href="#tickets">Reserve a ticket</a>
+    </div>
+    <svg class="gears" viewBox="0 0 440 440" aria-hidden="true" fill="none">
+      <!-- large gear, 24 teeth -->
+      <g transform="translate(160 250) rotate(-3.75)">
+        <g class="spin">
+          <circle r="130" stroke="#c9a45c" stroke-width="22" stroke-dasharray="17.017 17.017"/>
+          <circle r="105" stroke="#c9a45c" stroke-width="30"/>
+          <path d="M-95 0H95M0-95V95M-67-67L67 67M67-67L-67 67" stroke="#c9a45c" stroke-width="13"/>
+          <circle r="28" fill="#10232b" stroke="#c9a45c" stroke-width="12"/>
+        </g>
+      </g>
+      <!-- small gear, 12 teeth, meshed -->
+      <g transform="translate(355 250) rotate(7.5)">
+        <g class="spin small">
+          <circle r="65" stroke="#ff6a2b" stroke-width="22" stroke-dasharray="17.017 17.017"/>
+          <circle r="42" stroke="#ff6a2b" stroke-width="25"/>
+          <path d="M-35 0H35M0-35V35" stroke="#ff6a2b" stroke-width="10"/>
+          <circle r="11" fill="#10232b"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <div class="points">
+    <ul class="wrap">
+      <li><h3>Real engines</h3><p>Eleven machines running on the hour.</p></li>
+      <li><h3>Open workshop</h3><p>Ask the people who keep them alive.</p></li>
+      <li><h3>Free for children</h3><p>Under twelve, with an adult.</p></li>
+    </ul>
+  </div>
+
+  <section class="wrap story fade">
+    <h2>What to expect</h2>
+    <p>It is loud, warm and smells of oil. Ear protection is at the door for everyone. The steam engine starts at eight and needs twenty minutes to find its rhythm.</p>
+  </section>
+
+  <section class="wrap story fade">
+    <h2>Getting here</h2>
+    <p>The tram stops at the front gate until midnight. There is no parking on machine nights, because the yard is where the fire engine drives its circles.</p>
+  </section>
+
+  <section class="wrap tickets fade" id="tickets" aria-labelledby="tickets-title">
+    <h2 id="tickets-title">Tickets</h2>
+    <table role="table">
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader" scope="col">Ticket</th><th role="columnheader" scope="col">Entry</th><th role="columnheader" scope="col">Workshop</th><th role="columnheader" scope="col">Price</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row">Early evening</th><td role="cell" data-label="Entry">18:00</td><td role="cell" data-label="Workshop">Included</td><td role="cell" data-label="Price">$18.00</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Steam engine hour</th><td role="cell" data-label="Entry">20:00</td><td role="cell" data-label="Workshop">Included</td><td role="cell" data-label="Price">$24.00</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Late entry</th><td role="cell" data-label="Entry">22:00</td><td role="cell" data-label="Workshop">Closed</td><td role="cell" data-label="Price">$12.00</td></tr>
+      </tbody>
+    </table>
+    <p class="book">To reserve, email <a href="mailto:machine-nights@harbourmuseumofmachines.example?subject=Ticket%20reservation">our machine nights team</a> with your ticket choice.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="label">Machine nights · Last Friday of the month</p>
+    <a href="mailto:machine-nights@harbourmuseumofmachines.example">machine-nights@harbourmuseumofmachines.example</a>
+  </div>
+</footer>
+
+<script>
+const root = document.documentElement;
+const toggle = document.querySelector('.switch');
+toggle.hidden = false;
+toggle.addEventListener('click', () => {
+  const stopped = root.classList.toggle('stopped');
+  toggle.textContent = stopped ? 'Start the gears' : 'Stop the gears';
+});
+
+if ('IntersectionObserver' in window) {
+  root.classList.add('js');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('seen');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+}
+</script>
+</body>
+</html>

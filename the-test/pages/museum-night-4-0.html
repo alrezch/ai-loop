@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Nights | Harbour Museum of Machines</title>
+<style>
+:root{
+  --soot:#13211f;
+  --deep:#0c1615;
+  --paper:#eee5d0;
+  --brass:#e0a93e;
+  --red:#b93a22;
+  --teal:#7fa99b;
+  --display:Bahnschrift,"DIN Alternate","Roboto Condensed","Avenir Next Condensed","Arial Narrow",sans-serif-condensed,sans-serif;
+  --body:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --edge:clamp(1.25rem,5vw,5rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--soot);color:var(--paper);font:1.125rem/1.6 var(--body)}
+h1,h2,h3,.label,.button,th{font-family:var(--display);font-stretch:condensed}
+h1,h2{text-transform:uppercase;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(2.4rem,6vw,4.5rem);margin-bottom:1.25rem}
+a{color:inherit}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+.hero{position:relative;overflow:hidden;min-height:88vh;min-height:88svh;display:flex;flex-direction:column;padding:0 var(--edge)}
+.masthead{position:relative;z-index:1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;padding:1.25rem 0;border-bottom:1px solid #eee5d040}
+.label{text-transform:uppercase;letter-spacing:.14em;font-size:.95rem}
+.masthead span:last-child{color:var(--brass)}
+.hero-copy{position:relative;z-index:1;margin:auto 0;padding:4rem 0}
+h1{font-size:clamp(3.2rem,9.5vw,8.5rem);max-width:10.5em}
+.intro{max-width:30rem;margin:1.75rem 0 2.25rem;font-size:clamp(1.15rem,2vw,1.4rem)}
+.button{display:inline-flex;align-items:center;gap:1rem;background:var(--brass);color:var(--deep);text-decoration:none;text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:1.25rem;padding:1rem 1.6rem;border-radius:3px;box-shadow:0 6px 0 #8d641b;transition:transform .12s,box-shadow .12s}
+.button:hover{transform:translateY(2px);box-shadow:0 4px 0 #8d641b}
+.button:active{transform:translateY(6px);box-shadow:0 0 0 #8d641b}
+.wheel{position:absolute;width:min(68vw,760px);right:-16vw;top:50%;translate:0 -50%;opacity:.5;pointer-events:none}
+.spin{animation:spin 40s linear infinite;transform-origin:0 0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.points{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);background:var(--red);padding:0 var(--edge)}
+.points li{padding:2rem 1.75rem;border-left:1px solid #eee5d066}
+.points li:first-child{border-left:0;padding-left:0}
+.points h3{font-size:1.75rem;text-transform:uppercase;line-height:1.1;margin-bottom:.35rem}
+
+.paper{background:var(--paper);color:var(--soot)}
+section{padding:clamp(4rem,9vw,8rem) var(--edge)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem 5rem;align-items:center;max-width:76rem;margin:auto}
+.split p{max-width:34rem;font-size:1.25rem}
+.gauge{width:100%;max-width:25rem;justify-self:center}
+.gauge text{font:700 15px var(--display);fill:var(--soot);text-anchor:middle}
+.needle{transform:rotate(-120deg);transition:transform 2.8s cubic-bezier(.3,1.4,.5,1) .3s}
+.visible .needle{transform:rotate(48deg)}
+
+.getting{background:var(--deep)}
+.getting h2{color:var(--brass)}
+.track{height:28px;margin-top:1rem;border-block:4px solid var(--teal);background:repeating-linear-gradient(90deg,transparent 0 18px,#7fa99b80 18px 24px)}
+
+.tickets .inner{max-width:66rem;margin:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+caption{text-align:left;margin-bottom:2rem}
+th,td{padding:1.25rem .75rem;border-bottom:2px solid var(--soot)}
+thead th{text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;padding-block:.6rem;border-bottom-width:5px}
+tbody th{font-size:1.7rem;line-height:1.1}
+td:last-child,thead th:last-child{text-align:right}
+td:last-child{font:700 2rem var(--display);color:var(--red)}
+
+footer{background:var(--brass);color:var(--deep);padding:3.5rem var(--edge)}
+footer a{display:inline-block;font:700 clamp(1.05rem,3.6vw,2.4rem)/1.4 var(--display);overflow-wrap:anywhere;text-underline-offset:.25em;margin:.25rem 0 2rem}
+
+.js .fade{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}
+.js .fade.visible{opacity:1;transform:none}
+
+@media (max-width:760px){
+  .wheel{width:125vw;right:-65vw;top:40%;opacity:.3}
+  .points,.split{grid-template-columns:1fr}
+  .points li,.points li:first-child{border-left:0;border-top:1px solid #eee5d066;padding:1.5rem 0}
+  .points li:first-child{border-top:0}
+  table,tbody,caption{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--soot);margin-bottom:1rem;padding:.5rem 1rem}
+  tbody th,tbody td{display:block;border:0;padding:.5rem 0;text-align:left}
+  tbody th{grid-column:1/-1;border-bottom:2px dashed var(--soot)}
+  tbody td::before{content:attr(data-label);display:block;font:.85rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--soot)}
+  tbody td:last-child{grid-column:1/-1;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .spin{animation:none}
+  .needle,.button{transition:none}
+  .js .fade{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="masthead label">
+    <span>Harbour Museum of Machines</span>
+    <span>Last Friday of the month</span>
+  </div>
+
+  <svg class="wheel" viewBox="-100 -100 200 200" aria-hidden="true">
+    <g class="spin" fill="none" stroke="#7fa99b">
+      <circle r="88" stroke-width="15"/>
+      <circle r="88" stroke="#13211f" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 23.04"/>
+      <circle r="74" stroke-width="1.5"/>
+      <g stroke-width="8">
+        <path d="M0-18Q18-45 0-74"/>
+        <path d="M0-18Q18-45 0-74" transform="rotate(60)"/>
+        <path d="M0-18Q18-45 0-74" transform="rotate(120)"/>
+        <path d="M0-18Q18-45 0-74" transform="rotate(180)"/>
+        <path d="M0-18Q18-45 0-74" transform="rotate(240)"/>
+        <path d="M0-18Q18-45 0-74" transform="rotate(300)"/>
+      </g>
+      <circle r="18" stroke-width="10"/>
+      <circle r="5" fill="#e0a93e" stroke="none"/>
+      <rect x="-3" y="-15" width="6" height="7" fill="#e0a93e" stroke="none"/>
+    </g>
+  </svg>
+
+  <div class="hero-copy">
+    <h1>The machines are switched on for one night only</h1>
+    <p class="intro">On the last Friday of the month we open late, start the engines and let you stand closer than usual.</p>
+    <a class="button" id="main-button" href="#tickets">Reserve a ticket <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+
+<main>
+  <ul class="points">
+    <li><h3>Real engines</h3><p>Eleven machines running on the hour.</p></li>
+    <li><h3>Open workshop</h3><p>Ask the people who keep them alive.</p></li>
+    <li><h3>Free for children</h3><p>Under twelve, with an adult.</p></li>
+  </ul>
+
+  <section class="paper" aria-labelledby="expect">
+    <div class="split fade">
+      <div>
+        <h2 id="expect">What to expect</h2>
+        <p>It is loud, warm and smells of oil. Ear protection is at the door for everyone. The steam engine starts at eight and needs twenty minutes to find its rhythm.</p>
+      </div>
+      <svg class="gauge" viewBox="-110 -110 220 220" aria-hidden="true">
+        <circle r="104" fill="none" stroke="#13211f" stroke-width="8"/>
+        <circle r="94" fill="none" stroke="#e0a93e" stroke-width="3"/>
+        <g fill="none" transform="rotate(150)">
+          <circle r="78" pathLength="360" stroke="#13211f" stroke-width="10" stroke-dasharray="1.5 10.5" style="stroke-dasharray:1.5 10.5;clip-path:none" stroke-dashoffset="0" opacity="0"/>
+          <path d="M78 0A78 78 0 1 1 39-67.55" stroke="#13211f" stroke-width="10" pathLength="240" stroke-dasharray="1.5 10.42"/>
+          <path d="M39-67.55A78 78 0 0 1 67.55-39" stroke="#b93a22" stroke-width="10"/>
+        </g>
+        <text y="-38">STEAM</text>
+        <text y="58">STARTS 20:00</text>
+        <g class="needle">
+          <path d="M-4 12L0-70L4 12Z" fill="#b93a22"/>
+        </g>
+        <circle r="9" fill="#13211f"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="getting" aria-labelledby="getting">
+    <div class="split fade">
+      <div>
+        <h2 id="getting">Getting here</h2>
+        <div class="track" aria-hidden="true"></div>
+      </div>
+      <p>The tram stops at the front gate until midnight. There is no parking on machine nights, because the yard is where the fire engine drives its circles.</p>
+    </div>
+  </section>
+
+  <section class="paper tickets" id="tickets">
+    <div class="inner fade">
+      <table role="table">
+        <caption><h2>Tickets</h2></caption>
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader" scope="col">Ticket</th><th role="columnheader" scope="col">Entry</th><th role="columnheader" scope="col">Workshop</th><th role="columnheader" scope="col">Price</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">Early evening</th><td role="cell" data-label="Entry">18:00</td><td role="cell" data-label="Workshop">Included</td><td role="cell" data-label="Price">$18.00</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Steam engine hour</th><td role="cell" data-label="Entry">20:00</td><td role="cell" data-label="Workshop">Included</td><td role="cell" data-label="Price">$24.00</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Late entry</th><td role="cell" data-label="Entry">22:00</td><td role="cell" data-label="Workshop">Closed</td><td role="cell" data-label="Price">$12.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="label">Email us about machine nights</p>
+  <a href="mailto:machine-nights@harbourmuseumofmachines.example">machine-nights@harbourmuseumofmachines.example</a>
+  <p class="label">Harbour Museum of Machines</p>
+</footer>
+
+<script>
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("js");
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".fade").forEach(function (el) {
+    observer.observe(el);
+  });
+})();
+</script>
+</body>
+</html>

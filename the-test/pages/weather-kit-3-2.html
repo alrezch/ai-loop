@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldcast Instruments | A weather station that keeps its readings</title>
+<meta name="description" content="Fieldcast keeps thirty days of readings inside the mast. When the connection returns, nothing is missing.">
+<style>
+:root{
+  --ink:#14262b;
+  --paper:#eef0e8;
+  --card:#f9faf5;
+  --moss:#2f6b57;
+  --flare:#f26a2e;
+  --line:#c5ccc0;
+  --muted:#46585a;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:1.0625rem/1.65 var(--sans);overflow-wrap:break-word}
+p{max-width:55ch}
+.wrap{max-width:1180px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--flare);outline-offset:4px}
+
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:16px;padding-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;font:700 1.15rem var(--serif)}
+.brand svg{width:28px;height:28px;flex:none}
+header nav{display:flex;gap:28px;font-size:1rem}
+header nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none;border-bottom:2px solid transparent}
+header nav a:hover{border-color:var(--flare)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(48px,8vw,104px);padding-bottom:clamp(48px,8vw,104px)}
+h1{font:400 clamp(2.25rem,5.4vw,4.5rem)/1.06 var(--serif);letter-spacing:-.022em;text-wrap:balance}
+.intro{font-size:1.2rem;color:var(--muted);margin:24px 0 36px}
+.button{display:inline-flex;align-items:center;gap:14px;min-height:56px;background:var(--flare);color:var(--ink);text-decoration:none;font-weight:700;padding:14px 28px;border-radius:3px;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.button:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.button:active{transform:translate(5px,5px);box-shadow:none}
+
+.log{background:var(--ink);color:var(--paper);border-radius:6px;padding:clamp(20px,3vw,32px);min-width:0}
+.log-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:.875rem var(--mono);color:#b9ccc7}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#83d1af;margin-right:8px}
+.off .dot{background:var(--flare)}
+.tape{display:flex;align-items:flex-end;gap:3px;height:170px;margin:24px 0 10px;border-bottom:1px solid #557076}
+.tape i{flex:1;min-width:0;background:#83d1af;border-radius:1px 1px 0 0;transition:height .3s,background-color .3s}
+.tape i.held{background:repeating-linear-gradient(135deg,var(--flare) 0 3px,#a94a24 3px 6px)}
+.legend{display:flex;column-gap:20px;flex-wrap:wrap;font:.875rem var(--mono);color:#b9ccc7}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;background:#83d1af}
+.legend span+span::before{background:var(--flare)}
+.status{margin:22px 0 18px;font:1.25rem/1.4 var(--serif);min-height:4.2em}
+.log button{width:100%;min-height:52px;font:600 1rem var(--sans);color:var(--paper);background:var(--ink);border:1px solid #83a09b;border-radius:3px;padding:12px;cursor:pointer}
+.log button:hover{background:#23393f}
+.log button:disabled{cursor:default;background:var(--ink)}
+.note{font-size:.875rem;color:#b9ccc7;margin:12px auto 0;text-align:center}
+
+.points{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.points li{padding:32px 28px}
+.points li:first-child{padding-left:0}
+.points li+li{border-left:1px solid var(--line)}
+.points svg{width:36px;height:36px;margin-bottom:18px;fill:none;stroke:var(--moss);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h3{font:700 1.4rem/1.25 var(--serif);margin-bottom:6px}
+.points p{color:var(--muted)}
+
+section{padding-top:clamp(64px,9vw,120px)}
+h2{font:400 clamp(2rem,3.8vw,3rem)/1.12 var(--serif);letter-spacing:-.015em}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,6vw,88px);align-items:start}
+.why p{font:clamp(1.2rem,2vw,1.55rem)/1.6 var(--serif);border-left:4px solid var(--flare);padding-left:24px}
+.box p{margin-top:22px}
+.drawing{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
+.drawing svg{display:block;width:100%;max-width:360px;height:auto;margin:auto}
+
+table{width:100%;border-collapse:collapse;margin-top:36px;text-align:left}
+th,td{padding:22px 16px;border-bottom:1px solid var(--line)}
+thead th{font:.875rem var(--mono);color:var(--muted);border-bottom:2px solid var(--ink);padding-top:0;padding-bottom:12px}
+tbody th{font:700 1.25rem var(--serif)}
+td{font-family:var(--mono)}
+th:last-child,td:last-child{text-align:right}
+tbody tr:hover{background:var(--card)}
+
+footer{margin-top:clamp(72px,10vw,128px);background:var(--ink);color:var(--paper);padding:48px 0}
+footer .brand{margin-bottom:8px}
+footer a{display:inline-block;min-width:44px;min-height:44px;padding:8px 0;max-width:100%;overflow-wrap:anywhere;text-underline-offset:5px;text-decoration-color:var(--flare)}
+
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.seen{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .hero,.split{grid-template-columns:minmax(0,1fr)}
+  .points{grid-template-columns:minmax(0,1fr)}
+  .points li{padding:26px 0}
+  .points li+li{border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:600px){
+  header{padding-top:10px;padding-bottom:10px}
+  header nav a:first-child{display:none}
+  .brand{font-size:1.0625rem}
+  .hero{padding-top:28px}
+  .intro{font-size:1.0625rem;margin:16px 0 24px}
+  .tape{gap:2px;height:130px}
+  table,thead,tbody,tr,th,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--moss);padding:18px;margin-bottom:16px}
+  tbody th{padding:0 0 10px;border:0}
+  td,td:last-child{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border:0;border-top:1px solid var(--line)}
+  td::before{content:attr(data-label);font-family:var(--sans);color:var(--muted)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+@media print{.js .reveal{opacity:1;transform:none}}
+</style>
+<noscript><style>.tape{display:none}.status{min-height:0}</style></noscript>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 9v18M7 27h14" stroke="#14262b" stroke-width="2.5" fill="none"/><circle cx="14" cy="6" r="5" fill="#f26a2e"/></svg>
+    Fieldcast Instruments
+  </div>
+  <nav aria-label="Main">
+    <a href="#why">Why it was built</a>
+    <a href="#models">Models</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>A weather station that still reports when the internet does not</h1>
+      <p class="intro">Fieldcast keeps thirty days of readings inside the mast. When the connection returns, nothing is missing.</p>
+      <a class="button" id="main-button" href="mailto:customer-support@fieldcastinstruments.example?subject=Order%20the%20kit">Order the kit <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="log" id="log">
+      <div class="log-top">
+        <span>Station log</span>
+        <span><span class="dot"></span><span id="link-state">Line up</span></span>
+      </div>
+      <div class="tape" id="tape" aria-hidden="true"></div>
+      <div class="legend"><span>Sent</span><span>Stored in the mast</span></div>
+      <p class="status" id="status" aria-live="polite">Readings are stored, then sent.</p>
+      <button type="button" id="toggle" disabled>Cut the connection</button>
+      <p class="note">An illustration with sample readings, sped up.</p>
+      <noscript><p class="note">The moving illustration needs JavaScript.</p></noscript>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <ul class="points">
+      <li>
+        <svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="8" rx="12" ry="4"/><path d="M6 8v20c0 2.2 5.4 4 12 4s12-1.8 12-4V8M6 18c0 2.2 5.4 4 12 4s12-1.8 12-4"/></svg>
+        <h3>Thirty days inside</h3>
+        <p>Readings are stored in the mast first.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 12h18a4 4 0 1 0-4-4M4 19h25a4 4 0 1 1-4 4M4 26h11"/></svg>
+        <h3>Seven sensors</h3>
+        <p>Wind, rain, light, heat and more.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M22 6l8 8-5 5-8-8zM20 16L7 29l-3 3M23 13l-3 3"/></svg>
+        <h3>One screwdriver</h3>
+        <p>Assembly takes about forty minutes.</p>
+      </li>
+    </ul>
+  </div>
+
+  <section class="wrap split why reveal" id="why">
+    <h2>Why it was built</h2>
+    <p>Most stations send a reading and forget it. If the line is down, that hour is gone. We store first and send second, so a bad connection only means a late report.</p>
+  </section>
+
+  <section class="wrap split box reveal">
+    <div>
+      <h2>What is in the box</h2>
+      <p>The mast, seven sensors, a solar panel, a battery for nine dark days and a printed guide. You need a screwdriver, a ladder and a friend to hold it.</p>
+    </div>
+    <div class="drawing">
+      <svg viewBox="0 0 320 380" role="img" aria-label="Line drawing of a weather mast with wind sensors, a rain gauge and a solar panel">
+        <g fill="none" stroke="#14262b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M160 60v290M110 350h100M160 290l-40 60M160 290l40 60"/>
+          <path d="M90 90h140M90 90V66M230 90V60"/>
+          <path d="M62 56h56M230 60h-34M230 60h36"/>
+          <path d="M160 160h62M200 140h44l-6 38h-32z"/>
+          <path d="M160 215h-30"/>
+        </g>
+        <g fill="#f26a2e" stroke="#14262b" stroke-width="3" stroke-linejoin="round">
+          <circle cx="62" cy="56" r="11"/><circle cx="118" cy="56" r="11"/><circle cx="90" cy="56" r="6"/>
+          <path d="M266 45v30l26-15zM196 60l-16-7v14z"/>
+        </g>
+        <path d="M45 215l85-30 20 55-85 30z" fill="#2f6b57" stroke="#14262b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M73 205l20 55M101 195l20 55M55 243l85-30" stroke="#eef0e8" stroke-width="2"/>
+        <rect x="143" y="254" width="34" height="42" rx="3" fill="#f9faf5" stroke="#14262b" stroke-width="3"/>
+        <circle cx="160" cy="267" r="4" fill="#f26a2e"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="wrap reveal" id="models">
+    <h2>Models</h2>
+    <table role="table">
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader" scope="col">Model</th><th role="columnheader" scope="col">Sensors</th><th role="columnheader" scope="col">Battery</th><th role="columnheader" scope="col">Price</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row">Fieldcast Garden</th><td role="cell" data-label="Sensors">5</td><td role="cell" data-label="Battery">4 days</td><td role="cell" data-label="Price">$240.00</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Fieldcast Standard</th><td role="cell" data-label="Sensors">7</td><td role="cell" data-label="Battery">9 days</td><td role="cell" data-label="Price">$390.00</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Fieldcast Professional</th><td role="cell" data-label="Sensors">11</td><td role="cell" data-label="Battery">21 days</td><td role="cell" data-label="Price">$760.00</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="brand">Fieldcast Instruments</p>
+    <p><a href="mailto:customer-support@fieldcastinstruments.example">customer-support@<wbr>fieldcastinstruments.example</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if ("IntersectionObserver" in window && !reduce) {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add("seen");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {rootMargin: "0px 0px -60px 0px"});
+    document.documentElement.classList.add("js");
+    document.querySelectorAll(".reveal").forEach(function(s){ observer.observe(s); });
+  }
+
+  var tape = document.getElementById("tape");
+  var log = document.getElementById("log");
+  var button = document.getElementById("toggle");
+  var status = document.getElementById("status");
+  var linkState = document.getElementById("link-state");
+  var online = true, step = 0, timer;
+
+  function height(n){
+    return 48 + 24 * Math.sin(n / 4) + 14 * Math.sin(n / 1.7) + "%";
+  }
+  function say(text){
+    if (status.textContent !== text) status.textContent = text;
+  }
+  for (; step < 32; step++) {
+    var bar = document.createElement("i");
+    bar.style.height = height(step);
+    tape.appendChild(bar);
+  }
+
+  function heldCount(){
+    return tape.querySelectorAll(".held").length;
+  }
+  function addReading(){
+    var bar = tape.firstElementChild;
+    bar.className = online ? "" : "held";
+    bar.style.height = height(step++);
+    tape.appendChild(bar);
+    if (!online) say("The line is down. The mast is holding the readings.");
+  }
+  function sendNext(){
+    var bar = tape.querySelector(".held");
+    if (!bar) {
+      say("All stored readings have arrived. Nothing is missing.");
+      return;
+    }
+    bar.className = "";
+    if (reduce) sendNext();
+    else timer = setTimeout(sendNext, 90);
+  }
+
+  button.disabled = false;
+  button.addEventListener("click", function(){
+    clearTimeout(timer);
+    online = !online;
+    log.classList.toggle("off", !online);
+    linkState.textContent = online ? "Line up" : "Line down";
+    button.textContent = online ? "Cut the connection" : "Restore the connection";
+    if (online) {
+      say("The line is back. Sending the stored readings.");
+      sendNext();
+    } else {
+      for (var i = 0; i < (reduce ? 10 : 1); i++) addReading();
+    }
+  });
+
+  if (!reduce) {
+    setInterval(function(){
+      /* Stop filling before any stored bar can scroll out of view */
+      var held = heldCount();
+      if (!document.hidden && (online ? held === 0 : held < 24)) addReading();
+    }, 700);
+  }
+})();
+</script>
+</body>
+</html>

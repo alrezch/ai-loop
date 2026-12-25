@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Gear Workshop | Bicycle repair by tomorrow evening</title>
+<meta name="description" content="Bring your bicycle before ten in the morning. We call you before we replace anything.">
+<style>
+:root{
+  --pine:#143c34;
+  --pine-deep:#0d2a24;
+  --paper:#f2eee2;
+  --card:#fffcf3;
+  --tangerine:#ff7442;
+  --rust:#a83c14;
+  --butter:#f4c95d;
+  --line:rgba(20,60,52,.22);
+  --display:"Avenir Next Condensed","Roboto Condensed","Bahnschrift","Helvetica Neue Condensed","Arial Narrow",sans-serif-condensed,sans-serif;
+  --body:"Iowan Old Style","Charter","Palatino Linotype","Noto Serif",Georgia,serif;
+  --pad:clamp(1.25rem,5vw,4rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--paper);color:var(--pine);font:1.075rem/1.6 var(--body);overflow-x:hidden}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--butter);outline-offset:4px}
+.wrap{max-width:74rem;margin:0 auto;padding-inline:var(--pad)}
+h1,h2,.brand,.button,th{font-family:var(--display);font-stretch:condensed}
+h1,h2{text-transform:uppercase;line-height:.98;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(2.2rem,5.5vw,3.8rem);margin-bottom:1.25rem}
+
+/* Header and hero */
+.top,.hero{background:var(--pine);color:var(--paper)}
+header{display:flex;align-items:center;gap:.7rem;padding-top:1.5rem}
+.brand{font-weight:700;font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase}
+.mark{width:2.4rem;height:2.4rem;flex:none}
+.hero{position:relative;overflow:hidden}
+.gear{position:absolute;pointer-events:none;width:min(46rem,100vw);right:-17rem;top:-19rem;color:var(--paper);opacity:.07}
+.hero-grid{display:grid;gap:3.5rem;padding-block:clamp(2.5rem,7vw,6rem) clamp(3.5rem,8vw,6.5rem);position:relative}
+h1{font-size:clamp(2.75rem,8.4vw,5.6rem)}
+h1 em{font-style:normal;color:var(--tangerine)}
+.intro{font-size:clamp(1.15rem,2vw,1.35rem);max-width:33rem;margin:1.5rem 0 2rem}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:1rem;background:var(--tangerine);color:var(--pine-deep);text-decoration:none;text-transform:uppercase;letter-spacing:.06em;font-weight:800;font-size:1.3rem;padding:1rem 1.8rem;border-radius:3px;box-shadow:0 5px 0 var(--pine-deep);transition:transform .15s,box-shadow .15s,background .15s}
+.button:hover{background:var(--butter);transform:translateY(-2px);box-shadow:0 7px 0 var(--pine-deep)}
+.button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pine-deep)}
+
+/* Job tag */
+.tag{background:var(--butter);color:var(--pine-deep);padding:4rem clamp(1.4rem,3vw,2.2rem) 1.6rem;clip-path:polygon(2.5rem 0,calc(100% - 2.5rem) 0,100% 2.5rem,100% 100%,0 100%,0 2.5rem);position:relative;width:100%;max-width:27rem;align-self:center;justify-self:center}
+.tag::before{content:"";position:absolute;top:1.2rem;left:50%;width:1.5rem;height:1.5rem;margin-left:-.75rem;border-radius:50%;background:var(--pine);box-shadow:0 0 0 5px var(--paper)}
+.tag ol{list-style:none}
+.tag li{position:relative;padding:0 0 1.5rem 2.2rem}
+.tag li::before{content:"";position:absolute;left:0;top:.2rem;width:1rem;height:1rem;border:3px solid var(--pine-deep);border-radius:50%}
+.tag li:not(:last-child)::after{content:"";position:absolute;left:calc(.5rem - 1px);top:1.35rem;bottom:.05rem;border-left:2px dashed var(--pine-deep)}
+.tag li:last-child::before{background:var(--pine-deep)}
+.tag li:last-child{padding-bottom:0}
+.tag strong{display:block;font:800 1.55rem/1.15 var(--display);text-transform:uppercase}
+
+/* Points */
+.points{background:var(--card);border-bottom:1px solid var(--line)}
+.points ul{list-style:none;display:grid}
+.points li{padding:1.8rem 0;border-top:1px solid var(--line)}
+.points li:first-child{border-top:0}
+.points h2{font-size:1.55rem;line-height:1.15;font-weight:700;text-transform:none;margin:0}
+.points h2::before{content:"";display:block;width:2.5rem;height:6px;background:var(--tangerine);margin-bottom:.9rem}
+.points p{margin-top:.35rem}
+
+/* Sections */
+.block{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.split{display:grid;gap:1rem}
+.lead{font-size:clamp(1.2rem,2.2vw,1.45rem);max-width:36rem}
+.not{background:var(--tangerine);color:var(--pine-deep)}
+
+/* Price table */
+table{width:100%;border-collapse:collapse;background:var(--card);text-align:left}
+caption{text-align:left;font:800 clamp(2.2rem,5.5vw,3.8rem)/1 var(--display);text-transform:uppercase;padding-bottom:1.5rem}
+th,td{padding:1.15rem 1.25rem;border-bottom:1px dashed var(--line);text-align:left}
+thead th{background:var(--pine);color:var(--paper);text-transform:uppercase;letter-spacing:.08em;font-size:1rem}
+tbody th{font-size:1.45rem;font-weight:700}
+td:last-child,thead th:last-child{text-align:right}
+td:last-child{font:800 1.6rem var(--display);font-variant-numeric:tabular-nums;color:var(--rust)}
+
+footer{background:var(--pine-deep);color:var(--paper);padding-block:clamp(3rem,7vw,5rem)}
+.email{display:inline-block;font:700 clamp(1.15rem,3.6vw,2.2rem)/1.3 var(--display);color:var(--butter);text-underline-offset:.3em;text-decoration-thickness:2px;overflow-wrap:anywhere;max-width:100%;margin-top:.5rem}
+.sign{margin-top:3rem;padding-top:1.2rem;border-top:1px solid rgba(242,238,226,.2);font-size:.95rem}
+
+/* Fade in (only when JavaScript runs) */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.seen{opacity:1;transform:none}
+
+@media (min-width:48rem){
+  .points ul{grid-template-columns:repeat(3,1fr)}
+  .points li{padding:2.5rem 2rem;border-top:0;border-left:1px solid var(--line)}
+  .points li:first-child{border-left:0;padding-left:0}
+  .split{grid-template-columns:5fr 7fr;gap:3rem;align-items:start}
+}
+@media (min-width:62rem){
+  .hero-grid{grid-template-columns:1.4fr 1fr;gap:4rem}
+  .tag{justify-self:end;rotate:2deg}
+}
+@media (max-width:36rem){
+  .button{width:100%}
+  table,caption,tbody,tr,tbody th,td{display:block}
+  table{background:none}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  tr{background:var(--card);margin-bottom:1rem;border-top:6px solid var(--pine);padding:.5rem 1.1rem}
+  th,td{padding:.6rem 0}
+  td{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+  td::before{content:attr(data-label);font:700 .95rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--pine)}
+  tr td:last-child{border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .button{transition:none}
+}
+@media print{.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <header class="wrap">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="#ff7442" stroke-width="6" stroke-dasharray="6 4.47"/>
+      <circle cx="24" cy="24" r="18" fill="#ff7442"/>
+      <text x="24" y="33" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" font-size="26" font-weight="800" fill="#0d2a24">2</text>
+    </svg>
+    <span class="brand">Second Gear Workshop</span>
+  </header>
+</div>
+
+<main>
+  <div class="hero">
+    <svg class="gear" viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="currentColor">
+      <circle cx="200" cy="200" r="180" stroke-width="22" stroke-dasharray="14 14.27"/>
+      <circle cx="200" cy="200" r="160" stroke-width="20"/>
+      <circle cx="200" cy="200" r="48" stroke-width="22"/>
+      <path stroke-width="24" d="M200 152V45M246 185L347 152M228 239L291 325M172 239L109 325M154 185L53 152"/>
+    </svg>
+
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Your bicycle repaired by <em>tomorrow evening</em> or the work is free</h1>
+        <p class="intro">Bring it before ten in the morning. We call you before we replace anything, and you see the old part when you collect it.</p>
+        <a class="button" id="main-button" href="mailto:workshop-appointments@secondgearworkshop.example?subject=Book%20a%20repair">Book a repair <span aria-hidden="true">→</span></a>
+      </div>
+      <aside class="tag" aria-label="Your repair, step by step">
+        <ol>
+          <li><strong>Before 10:00</strong>You bring the bicycle in.</li>
+          <li><strong>Same morning</strong>We check it and call you with a price.</li>
+          <li><strong>Tomorrow evening</strong>Repaired, or the work is free.</li>
+        </ol>
+      </aside>
+    </div>
+  </div>
+
+  <section class="points" aria-label="What you can expect">
+    <div class="wrap">
+      <ul class="reveal">
+        <li><h2>Ready tomorrow</h2><p>Most repairs take less than a day.</p></li>
+        <li><h2>No surprises</h2><p>We call before we spend your money.</p></li>
+        <li><h2>Old parts shown</h2><p>See what was worn, and why.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap split reveal">
+      <h2>How it works</h2>
+      <p class="lead">Drop the bicycle at the counter and tell us what you hear or feel. We check it the same morning, call you with a price, and only start when you say yes.</p>
+    </div>
+  </section>
+
+  <section class="block not">
+    <div class="wrap split reveal">
+      <h2>What we do not repair</h2>
+      <p class="lead">We leave carbon frames and electric motors to people with the right tools. We can tell you who they are, and we will not charge you for the advice.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Services and prices">
+    <div class="wrap reveal">
+      <table role="table">
+        <caption>Services and prices</caption>
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader" scope="col">Service</th><th role="columnheader" scope="col">Time</th><th role="columnheader" scope="col">Parts</th><th role="columnheader" scope="col">Price</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">Safety check</th><td role="cell" data-label="Time">1 hour</td><td role="cell" data-label="Parts">Not needed</td><td role="cell" data-label="Price">$25.00</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Brakes and gears</th><td role="cell" data-label="Time">Same day</td><td role="cell" data-label="Parts">Extra</td><td role="cell" data-label="Price">$60.00</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Complete overhaul</th><td role="cell" data-label="Time">Two days</td><td role="cell" data-label="Parts">Included</td><td role="cell" data-label="Price">$180.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Book a repair</h2>
+      <a class="email" href="mailto:workshop-appointments@secondgearworkshop.example">workshop-appointments<wbr>@secondgearworkshop.example</a>
+    </div>
+    <p class="sign">Second Gear Workshop</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var items = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('seen');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+  document.documentElement.classList.add('js');
+  items.forEach(function (item) { observer.observe(item); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northline Sleeper | Night train to the mountains</title>
+<style>
+:root{
+  --night:#111a33;
+  --night-2:#1c2849;
+  --snow:#f5f1e8;
+  --mist:#c9d0e4;
+  --ink:#17213d;
+  --ink-2:#454d66;
+  --dawn:#ffb27a;
+  --rose:#f7d9c8;
+  --rust:#8f3612;
+  --line:#c9c1b0;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--sans);font-size:1.0625rem;line-height:1.6;background:var(--snow);color:var(--ink)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(2rem,4.5vw,3.1rem);letter-spacing:-.015em;margin-bottom:1rem}
+h3{font-size:1.5rem;margin-bottom:.35rem}
+p{max-width:54ch}
+a{color:inherit}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+
+.top{background:var(--night);color:var(--snow)}
+header .wrap{padding-top:10px;padding-bottom:6px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-family:var(--serif);font-size:1.25rem}
+.brand svg{width:30px;height:30px;flex:none}
+
+.hero{display:grid;gap:36px;padding-top:24px;padding-bottom:48px}
+h1{font-size:clamp(2.35rem,10vw,3.25rem);letter-spacing:-.025em}
+.intro{color:var(--mist);margin:18px 0 24px;max-width:44ch}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;min-width:200px;padding:12px 28px;background:var(--dawn);color:var(--night);font-weight:700;text-decoration:none;border-radius:40px;transition:background-color .2s}
+.button:hover{background:#ffc69c}
+.window{border:10px solid var(--night-2);border-radius:44px;overflow:hidden;box-shadow:0 0 0 2px #56628a;line-height:0;width:100%;max-width:600px;justify-self:center}
+.window svg{display:block;width:100%;height:auto}
+@media(min-width:880px){
+  .hero{grid-template-columns:1fr 1fr;align-items:center;gap:56px;padding-top:56px;padding-bottom:88px}
+  h1{font-size:clamp(3.2rem,5.2vw,4.4rem)}
+  .intro{font-size:1.19rem}
+}
+
+section{padding:clamp(56px,8vw,104px) 0}
+.points{list-style:none;display:grid;gap:0}
+.points li{display:grid;grid-template-columns:52px 1fr;column-gap:18px;padding:24px 0;border-top:1px solid var(--line)}
+.points li:last-child{border-bottom:1px solid var(--line)}
+.points svg{width:52px;height:52px;color:var(--rust)}
+.points p{color:var(--ink-2)}
+@media(min-width:800px){
+  .points{grid-template-columns:repeat(3,1fr);gap:40px}
+  .points li,.points li:last-child{display:block;border:0;border-top:2px solid var(--ink);padding:28px 0 0}
+  .points svg{margin-bottom:22px}
+}
+
+.how{background:var(--night);color:var(--snow)}
+.how p{color:var(--mist);font-size:1.15rem}
+.timeline{list-style:none;margin-top:48px;display:grid}
+.timeline li{position:relative;padding:0 0 30px 36px}
+.timeline li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:var(--dawn)}
+.timeline li::after{content:"";position:absolute;left:6px;top:27px;bottom:-1px;width:2px;background:#56628a}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:last-child::after{display:none}
+.timeline strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1.1;color:var(--dawn)}
+@media(min-width:800px){
+  .timeline{grid-template-columns:repeat(4,1fr)}
+  .timeline li{padding:36px 20px 0 0}
+  .timeline li::before{top:0}
+  .timeline li::after{left:20px;right:6px;top:6px;bottom:auto;width:auto;height:2px}
+}
+
+#cabins{scroll-margin-top:0}
+table{width:100%;border-collapse:collapse;margin-top:28px;text-align:left}
+th,td{padding:22px 12px;border-bottom:1px solid var(--line)}
+thead th{font-size:.875rem;font-weight:600;color:var(--ink-2);border-bottom:2px solid var(--ink);padding-top:8px;padding-bottom:10px}
+tbody th{font-family:var(--serif);font-weight:400;font-size:1.5rem}
+td:last-child{font-family:var(--serif);font-size:1.75rem;color:var(--rust);font-variant-numeric:lining-nums tabular-nums}
+th:last-child,td:last-child{text-align:right}
+@media(max-width:599px){
+  table,tbody,tr,th,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:12px 8px;padding:22px 0;border-bottom:1px solid var(--line)}
+  tbody tr:first-child{border-top:2px solid var(--ink)}
+  tbody th,tbody td{padding:0;border:0}
+  tbody th{grid-column:1/-1}
+  tbody td::before{content:attr(data-label);display:block;font-family:var(--sans);font-size:.875rem;color:var(--ink-2);line-height:1.4}
+  tbody td:last-child{font-size:1.5rem;line-height:1.3}
+}
+
+.change{background:var(--rose)}
+.change .wrap{display:grid;gap:8px}
+@media(min-width:800px){
+  .change .wrap{grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+}
+.change p{font-size:1.15rem}
+
+footer{background:var(--night);color:var(--snow);padding:48px 0}
+footer .name{font-family:var(--serif);font-size:1.5rem;margin-bottom:8px}
+.email{display:inline-block;max-width:100%;min-height:44px;min-width:44px;padding:9px 0;color:var(--dawn);overflow-wrap:anywhere;text-underline-offset:5px}
+
+.js .fade{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.js .fade.in,.js .fade:focus-within{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.js .fade{opacity:1;transform:none;transition:none}}
+@media print{.js .fade{opacity:1;transform:none}}
+</style>
+</head>
+<body id="top">
+
+<div class="top">
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffb27a"/><path d="M3 24 12 12l5 7 4-5 8 10c-3 4-8 7-13 7S6 28 3 24Z" fill="#111a33"/></svg>
+        Northline Sleeper
+      </a>
+    </div>
+  </header>
+
+  <div class="wrap hero">
+    <div>
+      <h1>Fall asleep in the city and wake up beside the mountains</h1>
+      <p class="intro">One train, every night of the week. Beds, breakfast and a window seat for the last two hours, when the view begins.</p>
+      <a class="button" id="main-button" href="#cabins">Find a bed <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="window" aria-hidden="true">
+      <svg viewBox="0 0 600 440" focusable="false">
+        <rect width="600" height="440" fill="#273561"/>
+        <rect y="120" width="600" height="70" fill="#4d4f7c"/>
+        <rect y="180" width="600" height="60" fill="#93688a"/>
+        <rect y="230" width="600" height="55" fill="#dc8580"/>
+        <rect y="275" width="600" height="165" fill="#ffb27a"/>
+        <g fill="#f5f1e8"><circle cx="54" cy="52" r="2.5"/><circle cx="132" cy="90" r="2"/><circle cx="208" cy="38" r="2"/><circle cx="286" cy="76" r="1.5"/><circle cx="90" cy="146" r="1.5"/><circle cx="372" cy="34" r="2"/></g>
+        <path d="M108 42a26 26 0 1 0 22 40 22 22 0 0 1-22-40Z" fill="#f5f1e8"/>
+        <circle cx="388" cy="262" r="44" fill="#ffe3b0"/>
+        <path d="M220 360 340 226l42 38 88-134 130 160v70Z" fill="#59618c"/>
+        <path d="M470 130l-39 59 22-9 15 17 17-20 27 14Z" fill="#f5f1e8"/>
+        <path d="M250 370 345 292l50 32 72-66 60 54 73-42v100Z" fill="#323f69"/>
+        <g fill="#111a33"><path d="M0 370V250h38v-44h40v72h28v-48h22v-28h6v28h22v96h30v-54h42v98Z"/></g>
+        <g fill="#ffd28f"><path d="M12 266h7v10h-7zm14 24h7v10h-7zM48 222h7v10h-7zm14 0h7v10h-7zm-14 34h7v10h-7zm68-10h7v10h-7zm18 26h7v10h-7zm-18 30h7v10h-7zm70-22h7v10h-7zm16 26h7v10h-7z"/></g>
+        <path d="M0 370c110-22 190-4 300-14s190-34 300-16v100H0Z" fill="#111a33"/>
+        <g transform="translate(150 362)">
+          <path d="M0 0h264c24 0 43 13 52 30H0Z" fill="#f5f1e8"/>
+          <path d="M14 8h28v11H14zm40 0h28v11H54zm40 0h28v11H94zm40 0h28v11h-28zm40 0h28v11h-28zm40 0h28v11h-28z" fill="#273561"/>
+          <path d="M0 23h312l4 7H0Z" fill="#ff9a58"/>
+        </g>
+        <path d="M0 397h600" stroke="#8b93b3" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="fade" aria-label="On board">
+    <div class="wrap">
+      <ul class="points">
+        <li>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v30M5 32h38v8M43 32v-7a5 5 0 0 0-5-5H21v12"/><circle cx="13" cy="24" r="4"/></svg>
+          <div><h3>Private cabins</h3><p>A door that locks and a bed that is made.</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h26v9a11 11 0 0 1-11 11h-4A11 11 0 0 1 8 29ZM34 23h3a5 5 0 0 1 0 10h-4M16 6c-3 4 3 5 0 9M26 6c-3 4 3 5 0 9"/></svg>
+          <div><h3>Breakfast included</h3><p>Served from six, before the first stop.</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="32" r="8"/><circle cx="37" cy="32" r="8"/><path d="m11 32 8-15h14l-10 15H11m12 0-6-19m-3 0h7m16 19-8-22h-5"/></svg>
+          <div><h3>Bikes welcome</h3><p>Eight spaces on every train.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how fade">
+    <div class="wrap">
+      <h2>How the night works</h2>
+      <p>Board from nine in the evening. We leave at ten, the lights go down at eleven, and your steward knocks half an hour before your stop with coffee.</p>
+      <ol class="timeline">
+        <li><strong>9 pm</strong>Boarding opens</li>
+        <li><strong>10 pm</strong>We leave</li>
+        <li><strong>11 pm</strong>Lights go down</li>
+        <li><strong>30 min before</strong>A knock, with coffee</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="fade" id="cabins">
+    <div class="wrap">
+      <h2 id="cabins-title">Choose your bed</h2>
+      <table role="table" aria-labelledby="cabins-title">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader" scope="col">Cabin</th><th role="columnheader" scope="col">Beds</th><th role="columnheader" scope="col">Shower</th><th role="columnheader" scope="col">From</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">Shared couchette</th><td role="cell" data-label="Beds">4</td><td role="cell" data-label="Shower">No</td><td role="cell" data-label="From">$49.00</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Classic private</th><td role="cell" data-label="Beds">2</td><td role="cell" data-label="Shower">Shared</td><td role="cell" data-label="From">$129.00</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Panorama suite</th><td role="cell" data-label="Beds">2</td><td role="cell" data-label="Shower">Private</td><td role="cell" data-label="From">$219.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="change fade">
+    <div class="wrap">
+      <h2>If something changes</h2>
+      <p>You can move your trip to another night for free until noon on the day you travel. After noon we keep the first night and refund the rest.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="name">Northline Sleeper</p>
+    <a class="email" href="mailto:reservations.and.changes@northlinesleeper.example"><span>reservations.and.changes<wbr>@northlinesleeper.example</span></a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var items = document.querySelectorAll('.fade');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {rootMargin:'0px 0px -48px 0px'});
+  document.documentElement.classList.add('js');
+  items.forEach(function(item){ observer.observe(item); });
+})();
+</script>
+</body>
+</html>
